@@ -1,0 +1,97 @@
+# Nusantara Mahjong: storefront
+
+A product site for an Indonesian mahjong set. Each classic suit is redrawn in an
+Indonesian motif: angklung for bamboo, aksara Jawa numerals for characters,
+landmark medallions for circles, Komodo dragons, Bahasa winds, national flowers
+and tropical-fruit seasons.
+
+Built with Next.js 16 (App Router, static export), React 19 and TypeScript,
+matching the stack of the main emp0 site. Styling is plain CSS in `styles/`.
+
+**Live:** https://0emp0.github.io/nusantara-mahjong/. Every push to `main` deploys
+there through `.github/workflows/pages.yml`.
+
+## Run it
+
+```sh
+npm install
+npm run dev                      # http://localhost:3000
+npm run build && npm run preview # static export in out/, served locally
+```
+
+The site is a fully static export (`output: "export"` in `next.config.ts`).
+GitHub Pages serves it under `/nusantara-mahjong`, so the deploy workflow builds
+with `BASE_PATH=/nusantara-mahjong`. Raw image URLs go through `asset()` in
+`lib/asset.ts` so they pick up that prefix. Use it for any new `<img>`.
+
+## Pages
+
+| Route | What it is |
+| --- | --- |
+| `/` | Home: hero fan, suit browser, set spotlight, flip-to-back, custom tiles, all 47 designs, shop, FAQ |
+| `/shop` | All products |
+| `/shop/nusantara-set` | The full set: gallery, quantity, what's in the set, details |
+| `/shop/custom-set` | Configurator: full set or tiles only, names (live preview) or artwork, count, placement |
+| `/shop/spare-tiles` | Pick any of the 47 designs as spares |
+| `/tiles` | Tile guide: classic → Nusantara map, every suit with its story, Javanese numeral cheat sheet |
+| `/tiles/[slug]` | One page per tile (47, statically generated) with flip, story and a spare button |
+| `/custom` | How custom tiles work: compare slider, name tile, ideas, steps |
+| `/story` | The concept behind the set |
+| `/faq`, `/shipping-returns`, `/contact` | Help pages |
+| `/cart`, `/checkout` | Order review and the order-request form |
+
+Every page also has a sitemap and robots entry, per-page metadata, an Open Graph
+card (`public/og.jpg`), JSON-LD for products and the FAQ, and a 404 page.
+
+## How ordering works
+
+There's no payment step yet, because no prices or payment provider have been set.
+
+1. The cart (stored in `localStorage`) collects products, custom-tile settings and spares.
+2. Checkout builds an order request with a reference like `NM-261217-AB12` and opens WhatsApp (if a number is set) or email, with the order filled in.
+3. Optional webhook: if `NEXT_PUBLIC_ORDER_WEBHOOK_URL` is set at build time, the browser also POSTs the order as JSON to it, e.g. an n8n, Make, Zapier or GHL webhook. Orders then land in your CRM even if the customer never presses send. It's sent as `text/plain` to avoid CORS preflight, so parse the body as JSON on the receiving side. In the workflow, uncomment the line and add a repo variable `ORDER_WEBHOOK_URL`.
+
+Taking real payments needs a server or a hosted checkout (Midtrans, Xendit or Stripe Payment Links). GitHub Pages is static only, so that would mean moving hosting (e.g. to Vercel) or linking out to the provider's checkout.
+
+## Before launch: fill these in
+
+All store settings live in **`lib/site.ts`**:
+
+- **`brand`**: "Nusantara Mahjong" is a working name.
+- **`url`**: the public URL, used for the sitemap and social cards. It defaults to the GitHub Pages address and can be overridden with `NEXT_PUBLIC_SITE_URL`.
+- **`contact.email` / `contact.whatsapp` / `contact.instagram`**: the email is currently `hello@example.com`. Set a WhatsApp number to switch checkout to WhatsApp.
+- **`PRICES`**: every price is `null`, which shows "Price on request" and makes checkout a quote request. Fill the numbers in IDR and prices, totals and the custom-set estimate appear everywhere.
+
+Content that still needs confirming:
+
+- **Tile counts** (`lib/tiles.ts` → `SET_CONTENTS`): 148 tiles plus Jokers is the standard four-copy layout, not a confirmed spec. The number of Jokers is unknown.
+- **Captions**: landmark 2, 6 and 8, the two white blue flowers and the wind scenes use generic captions because the art doesn't make the subject certain.
+- **Policies** (`app/shipping-returns`, `lib/faq.ts`): written as process with no promised timings. Replace with the real policy.
+- **Custom-order steps** and the **spare tiles** product describe a likely offering. Confirm both exist.
+- **The paisley tile back** is inferred: it's the exact size of the orangutan tile (343×449). The site presents it as the back of every tile.
+- **No materials, dimensions, reviews or founder story** are stated anywhere, since none were provided.
+
+## Images
+
+`public/assets/` is generated from the original sheets in `source/` by the
+asset pipeline:
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
+PY=.venv/bin/python ./tools/build-assets.sh      # also needs cwebp (brew install webp)
+.venv/bin/python tools/og.py                       # social card
+```
+
+The pipeline:
+
+1. `cut.py` cuts every tile out with a clean alpha edge.
+2. `fix.py` patches problems in the source art:
+   - removes the AI-generator sparkle watermarks
+   - redraws the missing "4" on Spring and the faded "4" on blue flower 4
+   - repairs the garbled "SP" in SPRING
+3. `extras.py` builds the seamless paisley background, the tile back and the blank tile.
+4. `sizes.py` writes `lib/tile-sizes.ts`, so `width`/`height` attributes always match the files.
+
+There are no product photos yet. Product imagery is composed from the real tile art (`components/Scene.tsx`). Swap in photography once it exists.
+
+`legacy/` holds the first single-page version for reference. It isn't part of the app.

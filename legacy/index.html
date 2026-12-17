@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nusantara Mahjong — Indonesian mahjong tiles</title>
+  <meta name="description" content="A mahjong set redrawn in Indonesian motifs: angklung for bamboo, Javanese numerals for characters, Komodo dragons, national flowers and tropical fruit. Custom tiles on request." />
+  <meta name="theme-color" content="#13264a" />
+  <meta property="og:title" content="Nusantara Mahjong" />
+  <meta property="og:description" content="Mahjong, drawn from the archipelago. 47 Indonesian tile designs, plus custom tiles." />
+  <meta property="og:image" content="assets/tiles/joker.webp" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Cpath d='M5 0h22l5 5v30l-5 5H5l-5-5V5z' fill='%23f3e8d0'/%3E%3Crect x='4' y='4' width='24' height='32' rx='3' fill='none' stroke='%23b48a4a' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='20' r='6' fill='%23b3322b'/%3E%3C/svg%3E" />
+
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:wght@400..700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Javanese:wght@600&text=%EA%A7%91%EA%A7%92%EA%A7%93%EA%A7%94%EA%A7%95&display=swap" />
+
+  <link rel="preload" as="image" href="assets/paisley-bg.webp" />
+  <link rel="preload" as="image" href="assets/tiles/joker.webp" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="nav" data-nav>
+    <a class="brand" href="#top" aria-label="Nusantara Mahjong, home">
+      <svg class="brand-mark" viewBox="0 0 32 40" aria-hidden="true"><path d="M5 0h22l5 5v30l-5 5H5l-5-5V5z" fill="currentColor"/><rect x="4" y="4" width="24" height="32" rx="3" fill="none" stroke="#b48a4a" stroke-width="1.4"/><circle cx="16" cy="20" r="6" fill="#b3322b"/><circle cx="16" cy="20" r="2.4" fill="#f3e8d0"/></svg>
+      <span class="brand-word">Nusantara<small>Mahjong</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#suits">Suits</a>
+      <a href="#back">The back</a>
+      <a href="#custom">Custom</a>
+      <a href="#set">Full set</a>
+    </nav>
+    <a class="btn btn-small" href="#order">Order a set</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO ------------------------------------------------------------ -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow eyebrow-light">Indonesian mahjong tiles</p>
+        <h1>Mahjong, drawn from the <em>archipelago.</em></h1>
+        <p class="lede">Forty-seven tile designs redrawn in Indonesia’s own motifs. Angklung count the bamboo suit, Javanese numerals take the characters, and three Komodo dragons guard the wall.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#order">Order a set</a>
+          <a class="btn btn-ghost" href="#suits">See the suits <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="hero-facts" aria-label="At a glance">
+          <li><strong>47</strong> original designs</li>
+          <li><strong>8</strong> tile families</li>
+          <li><strong>Custom</strong> tiles on request</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage" data-hero-stage>
+        <div class="fan" data-fan>
+          <img class="fan-tile" style="--w:176px;--x:-262px;--y:52px;--r:-18deg;--z:0px;--i:0" src="assets/tiles/dragon-red.webp" width="388" height="568" alt="Red Komodo dragon tile" />
+          <img class="fan-tile" style="--w:152px;--x:-142px;--y:6px;--r:-9deg;--z:20px;--i:1" src="assets/tiles/bamboo-1.webp" width="247" height="378" alt="Angklung one tile" />
+          <img class="fan-tile" style="--w:166px;--x:262px;--y:52px;--r:18deg;--z:0px;--i:4" src="assets/tiles/flower-red-3.webp" width="253" height="314" alt="Rafflesia flower tile" />
+          <img class="fan-tile" style="--w:170px;--x:142px;--y:6px;--r:9deg;--z:20px;--i:3" src="assets/tiles/dots-1.webp" width="315" height="390" alt="Landmark one tile, showing Monas" />
+          <img class="fan-tile fan-joker" style="--w:240px;--x:0px;--y:-24px;--r:0deg;--z:50px;--i:2" src="assets/tiles/joker.webp" width="444" height="615" alt="Joker tile: a figure in batik with a feathered crown" fetchpriority="high" />
+        </div>
+        <div class="fan-shadow" aria-hidden="true"></div>
+      </div>
+
+      <a class="scroll-cue" href="#suits" aria-label="Scroll to the suits"><span></span></a>
+    </section>
+
+    <!-- SUITS ----------------------------------------------------------- -->
+    <section class="panel paper" id="suits">
+      <div class="panel-inner">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="jv" aria-hidden="true">꧑</span> The suits</p>
+          <h2>Every suit, translated.</h2>
+          <p class="section-sub">The rules don’t change. The pictures do. Each classic suit has an Indonesian counterpart, drawn on a cream face inside a thin gold frame.</p>
+        </header>
+
+        <div class="suit-tabs reveal" role="tablist" aria-label="Suits" data-suit-tabs></div>
+
+        <div class="suit-stage" data-suit-stage>
+          <div class="suit-copy" aria-live="polite">
+            <p class="suit-swap"><span class="suit-han" data-suit-han></span><span class="suit-classic" data-suit-classic></span><span class="suit-arrow" aria-hidden="true">→</span><span class="suit-name" data-suit-name></span></p>
+            <h3 data-suit-title></h3>
+            <p data-suit-story></p>
+            <p class="suit-hint">Tap a tile to look closer.</p>
+          </div>
+          <div class="suit-tiles" data-suit-tiles role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACK ------------------------------------------------------------ -->
+    <section class="split" id="back">
+      <div class="flip-stage reveal">
+        <button class="flip flip-hero" type="button" data-flip aria-label="Turn the tile over" aria-pressed="true">
+          <span class="flip-inner" data-flip-inner style="--flip:180deg">
+            <img class="flip-face flip-front" src="assets/tiles/dragon-green.webp" width="374" height="568" alt="Green Komodo dragon tile, face up" loading="lazy" draggable="false" />
+            <span class="flip-face flip-back" role="img" aria-label="Tile back: indigo paisley"></span>
+          </span>
+        </button>
+        <p class="flip-hint">Tap or drag to turn it over</p>
+      </div>
+      <div class="split-copy reveal">
+        <p class="eyebrow eyebrow-light"><span class="jv" aria-hidden="true">꧒</span> The back</p>
+        <h2>Face down, it still looks good.</h2>
+        <p>Every tile has the same indigo paisley on its back, in cream and vermilion. It’s the pattern behind this whole page. Build the wall and the table looks finished before anyone draws a tile.</p>
+        <dl class="specs">
+          <div><dt>Face</dt><dd>Cream, gold frame</dd></div>
+          <div><dt>Back</dt><dd>Indigo paisley</dd></div>
+          <div><dt>Suited tiles</dt><dd>27 designs, 1 to 9</dd></div>
+          <div><dt>Honours &amp; bonus</dt><dd>20 designs</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CUSTOM ---------------------------------------------------------- -->
+    <section class="panel paper" id="custom">
+      <div class="panel-inner">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="jv" aria-hidden="true">꧓</span> Custom tiles</p>
+          <h2>Put your own picture in the set.</h2>
+          <p class="section-sub">A family name on a tile, a company mark on the winds, a favourite animal among the flowers. Send the artwork and it gets the same cream face and gold frame as every other tile.</p>
+        </header>
+
+        <div class="custom-grid">
+          <figure class="card reveal">
+            <div class="compare" data-compare style="--pos:50%">
+              <img class="compare-art" src="assets/tiles/orangutan-flat.webp" width="343" height="449" alt="Orangutan artwork on a plain white card" loading="lazy" />
+              <img class="compare-tile" src="assets/tiles/orangutan.webp" width="343" height="449" alt="The same orangutan finished as a tile" loading="lazy" />
+              <span class="compare-handle" aria-hidden="true"></span>
+              <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the artwork with the finished tile" data-compare-range />
+            </div>
+            <figcaption>
+              <span class="cap-l">Your artwork</span>
+              <span class="cap-r">On the tile</span>
+            </figcaption>
+          </figure>
+
+          <div class="card name-card reveal">
+            <div class="name-tile" data-name-tile style="--ink-color:#b3322b">
+              <img src="assets/tile-blank.webp" width="389" height="568" alt="" loading="lazy" />
+              <div class="name-face" aria-live="polite">
+                <span class="name-orn" aria-hidden="true">✦</span>
+                <span class="name-main" data-name-main>WIJAYA</span>
+                <span class="name-sub" data-name-sub>Imlek 2027</span>
+              </div>
+            </div>
+            <form class="name-form" data-name-form onsubmit="return false">
+              <p class="mini-title">Try a name tile</p>
+              <label>Name<input type="text" maxlength="18" value="Wijaya" data-name-input autocomplete="off" /></label>
+              <label>Second line<input type="text" maxlength="20" value="Imlek 2027" data-sub-input autocomplete="off" /></label>
+              <fieldset class="inks">
+                <legend>Ink</legend>
+                <label><input type="radio" name="ink" value="#b3322b" checked /><span style="--c:#b3322b">Merah</span></label>
+                <label><input type="radio" name="ink" value="#22305c" /><span style="--c:#22305c">Biru</span></label>
+                <label><input type="radio" name="ink" value="#3b6b45" /><span style="--c:#3b6b45">Hijau</span></label>
+                <label><input type="radio" name="ink" value="#a77b37" /><span style="--c:#a77b37">Emas</span></label>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+
+        <ol class="steps reveal">
+          <li><span class="step-n">1</span><div><h3>Send the idea</h3><p>Names, a logo, a sketch or a photo. Tell us which tiles it should go on.</p></div></li>
+          <li><span class="step-n">2</span><div><h3>Approve a proof</h3><p>See every custom tile drawn in the set’s style before anything is made.</p></div></li>
+          <li><span class="step-n">3</span><div><h3>Play with it</h3><p>Your tiles arrive as part of the full set, back and finish matched.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FULL SET -------------------------------------------------------- -->
+    <section class="felt" id="set">
+      <header class="section-head section-head-light reveal">
+        <p class="eyebrow eyebrow-light"><span class="jv" aria-hidden="true">꧔</span> The full set</p>
+        <h2>All 47 designs.</h2>
+        <p class="section-sub">Tap any tile for a closer look.</p>
+      </header>
+      <div class="wall" data-wall></div>
+    </section>
+
+    <!-- ORDER ----------------------------------------------------------- -->
+    <section class="panel paper" id="order">
+      <div class="panel-inner order">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="jv" aria-hidden="true">꧕</span> Order</p>
+          <h2>Bring the archipelago to the table.</h2>
+          <p class="section-sub">Tell us which set you want and where it’s going. We’ll reply with price, timing and shipping.</p>
+        </header>
+
+        <div class="order-grid">
+          <div class="sets">
+            <label class="set-card reveal">
+              <input type="radio" name="set" value="Nusantara set" form="order-form" checked />
+              <span class="set-thumbs" aria-hidden="true">
+                <img src="assets/tiles/bamboo-1.webp" width="247" height="378" alt="" loading="lazy" />
+                <img src="assets/tiles/dragon-green.webp" width="374" height="568" alt="" loading="lazy" />
+                <img src="assets/tiles/season-2.webp" width="291" height="483" alt="" loading="lazy" />
+              </span>
+              <span class="set-text">
+                <strong>The Nusantara set</strong>
+                <span>Every design on this page: angklung, aksara, landmarks, Komodo, winds, flowers, fruit and the Joker.</span>
+              </span>
+            </label>
+            <label class="set-card reveal">
+              <input type="radio" name="set" value="Custom set" form="order-form" />
+              <span class="set-thumbs" aria-hidden="true">
+                <img src="assets/tiles/orangutan.webp" width="343" height="449" alt="" loading="lazy" />
+                <img src="assets/tile-blank.webp" width="389" height="568" alt="" loading="lazy" />
+                <img src="assets/tiles/joker.webp" width="444" height="615" alt="" loading="lazy" />
+              </span>
+              <span class="set-text">
+                <strong>Custom set</strong>
+                <span>The full set, plus tiles with your names, artwork or logo.</span>
+              </span>
+            </label>
+          </div>
+
+          <form class="order-form reveal" id="order-form" data-order-form>
+            <label>Your name<input name="name" type="text" required autocomplete="name" /></label>
+            <label>Email or WhatsApp<input name="contact" type="text" required autocomplete="email" /></label>
+            <label>Ship to (city, country)<input name="city" type="text" autocomplete="address-level2" /></label>
+            <label>Anything else?<textarea name="message" rows="4" placeholder="Number of sets, custom tile ideas, a date you need it by…"></textarea></label>
+            <button class="btn btn-block" type="submit">Send request</button>
+            <p class="form-note" data-form-note>Opens your email app with the details filled in.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 32 40" aria-hidden="true"><path d="M5 0h22l5 5v30l-5 5H5l-5-5V5z" fill="currentColor"/><rect x="4" y="4" width="24" height="32" rx="3" fill="none" stroke="#b48a4a" stroke-width="1.4"/><circle cx="16" cy="20" r="6" fill="#b3322b"/><circle cx="16" cy="20" r="2.4" fill="#f3e8d0"/></svg>
+      <span class="brand-word">Nusantara<small>Mahjong</small></span>
+    </a>
+    <p>Mahjong tiles drawn from the Indonesian archipelago.</p>
+    <p class="footer-small">© <span data-year>2026</span> Nusantara Mahjong. All tile artwork shown is from the set.</p>
+  </footer>
+
+  <!-- Tile lightbox -->
+  <dialog class="lightbox" data-lightbox aria-labelledby="lb-name">
+    <button class="lb-close" type="button" data-lb-close aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" type="button" data-lb-prev aria-label="Previous tile">‹</button>
+    <div class="lb-body" tabindex="-1" autofocus>
+      <button class="flip lb-flip" type="button" data-lb-flip aria-label="Turn the tile over" aria-pressed="false">
+        <span class="flip-inner">
+          <img class="flip-face flip-front" data-lb-img alt="" draggable="false" />
+          <span class="flip-face flip-back" role="img" aria-label="Tile back: indigo paisley"></span>
+        </span>
+      </button>
+      <div class="lb-text">
+        <p class="lb-suit" data-lb-suit></p>
+        <h3 id="lb-name" data-lb-name></h3>
+        <p class="lb-note" data-lb-note></p>
+        <p class="lb-count" data-lb-count></p>
+      </div>
+    </div>
+    <button class="lb-nav lb-next" type="button" data-lb-next aria-label="Next tile">›</button>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

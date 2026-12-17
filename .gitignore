@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+node_modules/
+# iCloud conflict copies
+* 2.*
+* 2
+# next
+/.next/
+/out/
+/node_modules
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+.env*.local
