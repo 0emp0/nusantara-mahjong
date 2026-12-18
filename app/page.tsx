@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Arcade } from "@/components/games/Arcade";
 import { CompareSlider } from "@/components/CompareSlider";
 import { FlipTile } from "@/components/FlipTile";
 import { HeroFan } from "@/components/HeroFan";
@@ -60,12 +61,20 @@ export default function Home() {
         <SuitBrowser />
       </Paper>
 
+      <Arcade
+        eyebrow={
+          <Eyebrow n={2} light>
+            Play
+          </Eyebrow>
+        }
+      />
+
       <section className="spotlight">
         <div className="spotlight-scene reveal">
           <Scene id="fan" />
         </div>
         <div className="spotlight-copy dark-card reveal">
-          <Eyebrow n={2} light>
+          <Eyebrow n={3} light>
             The set
           </Eyebrow>
           <h2>{set.name}</h2>
@@ -93,7 +102,7 @@ export default function Home() {
           <p className="flip-hint">Tap or drag to turn it over</p>
         </div>
         <div className="dark-card reveal">
-          <Eyebrow n={3} light>
+          <Eyebrow n={4} light>
             The back
           </Eyebrow>
           <h2>Face down, it still looks good.</h2>
@@ -124,7 +133,7 @@ export default function Home() {
 
       <Paper id="custom">
         <SectionHead
-          n={4}
+          n={5}
           eyebrow="Custom tiles"
           title="Put your own picture in the set."
           sub="A family name on a tile, a company mark on the winds, a favourite animal among the flowers. Send the artwork and it gets the same cream face and gold frame as every other tile."
@@ -149,7 +158,7 @@ export default function Home() {
       </Paper>
 
       <section className="felt" id="set">
-        <SectionHead n={5} light eyebrow="The full set" title={`All ${ALL_TILES.length} designs.`} sub="Tap any tile for a closer look, or open the tile guide for the story behind each suit." />
+        <SectionHead n={6} light eyebrow="The full set" title={`All ${ALL_TILES.length} designs.`} sub="Tap any tile for a closer look, or open the tile guide for the story behind each suit." />
         <TileWall links />
         <div className="center-cta reveal">
           <Link className="btn" href="/tiles">
@@ -159,7 +168,7 @@ export default function Home() {
       </section>
 
       <Paper id="shop">
-        <SectionHead n={6} eyebrow="Shop" title="Bring the archipelago to the table." sub="Order the set as it is, add your own tiles, or replace one that went missing." />
+        <SectionHead n={7} eyebrow="Shop" title="Bring the archipelago to the table." sub="Order the set as it is, add your own tiles, or replace one that went missing." />
         <div className="product-grid">
           {PRODUCTS.map((p) => (
             <ProductCard key={p.slug} p={p} />

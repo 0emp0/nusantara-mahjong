@@ -13,6 +13,8 @@ import "@/styles/chrome.css";
 import "@/styles/tiles.css";
 import "@/styles/shop.css";
 import "@/styles/pages.css";
+import "@/styles/play.css";
+import "@/styles/games.css";
 
 const display = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-display", display: "swap" });
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });

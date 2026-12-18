@@ -73,7 +73,7 @@ export default function TilesPage() {
             </div>
 
             {s.id === "aksara" && (
-              <div className="jv-chart reveal" aria-labelledby="jv-title">
+              <div className="jv-chart reveal" id="angka-jawa" aria-labelledby="jv-title">
                 <h3 id="jv-title">Cheat sheet: angka Jawa</h3>
                 <ol>
                   {aksara.tiles.map((t, k) => (

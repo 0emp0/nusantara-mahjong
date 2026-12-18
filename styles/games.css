@@ -1,0 +1,358 @@
+/* Borobudur, Kembar and Tebak Gambar (components/games). The shared shell,
+   the picker and Baca Angka are in play.css. Every board here uses the
+   uniform tiles from tools/uniform.py, which share one shape (200 x 292). */
+
+/* ---------- Borobudur: tile solitaire ---------- */
+.bb-wrap { position: relative; display: grid; place-items: center; width: 100%; }
+.bb-board {
+  /* seven tiles across the base, a little depth per layer */
+  --w: clamp(38px, calc((100cqi - 28px) / 7.45), 68px);
+  --h: calc(var(--w) * 1.46);
+  --dz: calc(var(--w) * 0.085);
+  position: relative;
+  width: calc(7 * var(--w) + 4 * var(--dz));
+  height: calc(5 * var(--h) + 4 * var(--dz));
+}
+.bb-tile {
+  position: absolute;
+  /* higher layers sit up and to the left, so the stack reads as 3D */
+  left: calc(var(--x) * var(--w) + (3 - var(--z)) * var(--dz));
+  top: calc(var(--y) * var(--h) + (3 - var(--z)) * var(--dz));
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* the tile's thickness: shadows that follow its bevelled outline */
+  filter: drop-shadow(2px 3px 0 #c9ad7c) drop-shadow(1px 1px 0 #8f7448) drop-shadow(0 6px 7px rgba(2, 8, 22, 0.45));
+  transition: transform 0.18s var(--ease-out), opacity 0.3s, filter 0.2s;
+  animation: bb-drop 0.55s var(--ease-deal) backwards;
+  animation-delay: calc(var(--z) * 170ms + var(--i) * 9ms);
+}
+.bb-tile img { display: block; width: 100%; height: 100%; transition: filter 0.25s; animation: bb-turn 0.4s var(--ease-out); }
+.bb-tile:not(.is-free) img { filter: brightness(0.74) saturate(0.65); }
+.bb-tile.is-free:hover { transform: translateY(-3px); }
+.bb-tile:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; border-radius: 4px; }
+.bb-tile.is-sel {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 0 2px var(--gold-2)) drop-shadow(0 0 8px rgba(214, 179, 115, 0.95)) drop-shadow(2px 3px 0 #c9ad7c)
+    drop-shadow(0 10px 10px rgba(2, 8, 22, 0.5));
+}
+/* the hint glow lives on a pseudo-element, so ending it doesn't replay the tile's own animation */
+.bb-tile.is-hint::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 9% / 6%;
+  box-shadow: 0 0 0 2px #8fd19a, 0 0 16px rgba(120, 205, 130, 0.9);
+  pointer-events: none;
+  animation: bb-hint 0.55s ease-in-out infinite alternate;
+}
+.bb-tile.is-gone {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-18px) scale(1.08);
+  pointer-events: none;
+  transition: transform 0.35s var(--ease-out), opacity 0.3s, visibility 0s 0.35s;
+}
+
+/* sits at the foot of the board, so the tiles that are left stay visible */
+.bb-stuck {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 500;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  translate: -50% 30%;
+  background: rgba(9, 19, 41, 0.94);
+  box-shadow: inset 0 0 0 1px rgba(214, 179, 115, 0.5), 0 20px 40px rgba(2, 8, 22, 0.6);
+  text-align: center;
+  white-space: nowrap;
+  animation: g-pop-in 0.35s var(--ease-deal);
+}
+.bb-stuck p { font-family: var(--display); font-size: 1.25rem; color: var(--cream); text-shadow: none; }
+.bb-done {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+/* the cleared temple's footprint: its terraces drawn as thin gold lines */
+.bb-done::before,
+.bb-done::after {
+  content: "";
+  position: absolute;
+  border: 1.5px solid rgba(214, 179, 115, 0.6);
+  border-radius: 12px;
+  corner-shape: bevel;
+  box-shadow: 0 0 24px rgba(214, 179, 115, 0.18), inset 0 0 24px rgba(214, 179, 115, 0.12);
+  animation: g-pop-in 0.8s var(--ease-out) 0.25s both;
+}
+.bb-done::before { inset: 4% 2%; }
+.bb-done::after { inset: 22% 18%; border-color: rgba(214, 179, 115, 0.4); animation-delay: 0.4s; }
+.bb-done span {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(2.6rem, 9cqi, 4.4rem);
+  color: var(--gold-2);
+  text-shadow: 0 0 30px rgba(214, 179, 115, 0.5), 0 4px 20px rgba(5, 12, 28, 0.9);
+  animation: g-pop-in 0.7s var(--ease-deal) 0.45s both;
+}
+
+.bb-meter { position: relative; height: 6px; border-radius: 99px; background: rgba(246, 236, 214, 0.12); overflow: hidden; }
+.bb-meter i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2));
+  transform-origin: left center;
+  transform: scaleX(var(--done));
+  transition: transform 0.4s var(--ease-out);
+}
+
+@keyframes bb-drop { from { opacity: 0; transform: translateY(-30px) scale(1.05); } }
+@keyframes bb-turn { from { opacity: 0.2; transform: scale(0.92); } }
+@keyframes bb-hint { from { opacity: 0.35; } }
+
+/* ---------- Kembar: find the pairs ---------- */
+.km-board { position: relative; }
+.km-grid {
+  --gap: clamp(8px, 2cqi, 14px);
+  --w: min(86px, calc((100cqi - 3 * var(--gap)) / 4));
+  display: grid;
+  grid-template-columns: repeat(4, var(--w));
+  gap: var(--gap);
+}
+.km-card {
+  position: relative;
+  display: block;
+  width: var(--w);
+  aspect-ratio: 200 / 292;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 10px 10px rgba(2, 8, 22, 0.5)) drop-shadow(0 2px 3px rgba(2, 8, 22, 0.35));
+  transition: transform 0.2s var(--ease-out);
+  animation: km-deal 0.5s var(--ease-deal) backwards;
+  animation-delay: calc(var(--i) * 35ms);
+}
+.km-card .flip-inner { transform: rotateY(180deg); transition: transform 0.45s var(--ease-out); }
+.km-card.is-up .flip-inner { transform: none; }
+.km-card:not(.is-up):hover { transform: translateY(-4px); }
+.km-card:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 4px; border-radius: 8px; }
+.km-face img { display: block; width: 100%; height: 100%; }
+.km-card.is-matched { cursor: default; }
+.km-card.is-matched .km-face img { animation: km-match 0.7s var(--ease-out) 0.2s both; }
+.km-card.is-miss .km-face img { animation: km-miss 0.45s ease-out 0.3s; }
+.game.km.is-won .km-card .km-face img { animation: km-wave 0.9s var(--ease-out) both; animation-delay: calc(var(--i) * 45ms + 0.2s); }
+/* the pair's name: the card says it on wide screens; on phones it pops up under the board */
+.km-board .g-toast { display: none; }
+
+/* found so far, in the card */
+.km-found { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid rgba(214, 179, 115, 0.25); }
+.km-found ol { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.km-found li { aspect-ratio: 200 / 292; border-radius: 9% / 6%; outline: 1px dashed rgba(214, 179, 115, 0.35); outline-offset: -1px; }
+.km-found li.is-found { outline: none; }
+.km-found img { display: block; width: 100%; height: auto; animation: g-pop-in 0.4s var(--ease-deal); }
+.km-last { font-size: 0.86rem; color: rgba(246, 236, 214, 0.7); animation: g-pop-in 0.35s var(--ease-out); }
+.km-last strong { margin-right: 6px; font-family: var(--display); font-size: 1.1rem; font-weight: 500; color: var(--cream); }
+
+.km-stars { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+.km-stars i { width: 16px; height: 16px; rotate: 45deg; background: rgba(246, 236, 214, 0.15); }
+.km-stars i.on { background: var(--gold-2); box-shadow: 0 0 12px rgba(214, 179, 115, 0.6); animation: km-star 0.5s var(--ease-deal) backwards; animation-delay: calc(var(--i) * 140ms + 0.3s); }
+.km-stars span { margin-left: 6px; font-family: var(--display); font-style: italic; font-size: 1.2rem; color: var(--cream); }
+.km-haul { display: grid; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(214, 179, 115, 0.25); }
+.km-haul ol { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.km-haul a { display: block; transition: transform 0.2s var(--ease-out); }
+.km-haul a:hover, .km-haul a:focus-visible { transform: translateY(-4px); }
+.km-haul a:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; border-radius: 6px; }
+.km-haul img { display: block; width: 100%; height: auto; filter: drop-shadow(0 5px 6px rgba(2, 8, 22, 0.5)); }
+
+@keyframes km-deal { from { opacity: 0; transform: translateY(-24px) rotate(-4deg) scale(0.9); } }
+@keyframes km-match {
+  0% { filter: none; }
+  35% { filter: brightness(1.15) drop-shadow(0 0 10px rgba(214, 179, 115, 0.95)); transform: scale(1.06); }
+  100% { filter: drop-shadow(0 0 4px rgba(214, 179, 115, 0.6)); transform: none; }
+}
+@keyframes km-miss {
+  0%, 100% { translate: 0; }
+  25% { translate: -5px; }
+  50% { translate: 5px; }
+  75% { translate: -3px; }
+}
+@keyframes km-wave { 40% { transform: translateY(-10px); filter: brightness(1.15); } }
+@keyframes km-star { from { opacity: 0; transform: scale(0.2); } }
+
+/* ---------- Tebak Gambar: the tile of the day ---------- */
+.tg-play { display: grid; justify-items: center; gap: 20px; width: 100%; }
+.tg-lens {
+  --lh: clamp(230px, 38svh, 320px);
+  position: relative;
+  height: var(--lh);
+  aspect-ratio: var(--ar);
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #eadcc0;
+  box-shadow: 0 0 0 2px var(--gold-2), 0 0 0 9px rgba(9, 19, 41, 0.85), 0 0 0 10px rgba(214, 179, 115, 0.35), 0 26px 44px rgba(2, 8, 22, 0.6);
+  transition: box-shadow 0.6s;
+}
+.tg-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 36px rgba(40, 24, 6, 0.28);
+  pointer-events: none;
+}
+.tg-lens img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-out); }
+.tg-lens.is-solved {
+  box-shadow: 0 0 0 2px #8fd19a, 0 0 0 9px rgba(9, 19, 41, 0.85), 0 0 0 10px rgba(143, 209, 154, 0.45), 0 0 50px rgba(120, 205, 130, 0.4),
+    0 26px 44px rgba(2, 8, 22, 0.6);
+}
+.tg-zoom,
+.tg-fb {
+  position: absolute;
+  z-index: 1;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 650;
+  white-space: nowrap;
+  text-shadow: none;
+}
+.tg-zoom { left: 10px; top: 10px; background: rgba(9, 19, 41, 0.82); color: var(--cream); letter-spacing: 0.04em; }
+.tg-fb { left: 50%; bottom: 12px; translate: -50% 0; animation: g-pop-in 0.35s var(--ease-deal); }
+.tg-fb.is-miss { background: rgba(9, 19, 41, 0.88); color: rgba(246, 236, 214, 0.85); }
+.tg-fb.is-up, .tg-fb.is-down, .tg-fb.is-suit { background: var(--gold-2); color: var(--indigo-950); }
+
+.tg-picker { display: grid; gap: 14px; width: 100%; max-width: 580px; }
+.tg-suits { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.tg-suit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 9px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(9, 19, 41, 0.84);
+  box-shadow: inset 0 0 0 1px rgba(214, 179, 115, 0.38);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--cream);
+  font-size: 0.86rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, opacity 0.2s, transform 0.15s;
+}
+.tg-suit .han { font-family: var(--han); font-size: 1.05rem; line-height: 1; color: var(--gold-2); }
+.tg-suit:hover { transform: translateY(-1px); background: rgba(31, 58, 107, 0.92); }
+.tg-suit.is-active { background: var(--cream); color: var(--ink); box-shadow: inset 0 0 0 1px var(--cream), 0 8px 18px rgba(2, 8, 22, 0.35); }
+.tg-suit.is-active .han { color: var(--red); }
+.tg-suit.is-out { opacity: 0.38; text-decoration: line-through; text-decoration-color: rgba(246, 236, 214, 0.6); }
+.tg-suit:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+.tg-tiles { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; min-height: 76px; }
+.tg-tile {
+  position: relative;
+  width: 48px;
+  aspect-ratio: 200 / 292;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 6px rgba(2, 8, 22, 0.5));
+  transition: transform 0.15s var(--ease-out);
+  animation: km-deal 0.35s var(--ease-deal) backwards;
+  animation-delay: calc(var(--i) * 25ms);
+}
+.tg-tile img { display: block; width: 100%; height: 100%; transition: filter 0.2s; }
+.tg-tile:hover:not(:disabled) { transform: translateY(-5px); }
+.tg-tile:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; border-radius: 5px; }
+.tg-tile.is-out img { filter: grayscale(0.7) brightness(0.5); }
+.tg-tile.is-tried { cursor: default; }
+.tg-tile.is-tried img { filter: grayscale(1) brightness(0.4); }
+.tg-tile.is-tried::after {
+  content: "×";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ef8a78;
+}
+.tg-prompt { font-size: 0.92rem; color: rgba(246, 236, 214, 0.82); }
+
+/* the card: guesses so far */
+.tg-how { margin-top: 14px; }
+.tg-streak { margin-top: 14px; font-size: 0.9rem; color: rgba(246, 236, 214, 0.72); }
+.tg-streak strong { font-family: var(--display); font-size: 1.3rem; font-weight: 500; color: var(--gold-2); }
+.tg-guesses { display: grid; gap: 6px; margin: 22px 0 0; padding: 18px 0 0; list-style: none; border-top: 1px solid rgba(214, 179, 115, 0.25); }
+.tg-guesses li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 4px 8px 4px 6px;
+  border-radius: 10px;
+  background: rgba(246, 236, 214, 0.05);
+  animation: g-pop-in 0.3s var(--ease-out);
+}
+.tg-guesses li.is-empty { background: none; outline: 1px dashed rgba(214, 179, 115, 0.25); outline-offset: -1px; animation: none; }
+.tg-guesses img { display: block; width: 24px; height: auto; }
+.tg-g-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.92rem; }
+.tg-g-fb { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 650; white-space: nowrap; }
+.tg-guesses .is-right .tg-g-fb { background: #3b6b45; color: #eaf6e6; }
+.tg-guesses .is-up .tg-g-fb,
+.tg-guesses .is-down .tg-g-fb,
+.tg-guesses .is-suit .tg-g-fb { background: rgba(214, 179, 115, 0.22); color: var(--gold-2); }
+.tg-guesses .is-miss .tg-g-fb { background: rgba(246, 236, 214, 0.08); color: rgba(246, 236, 214, 0.6); }
+
+.tg-result h2 { font-size: clamp(2rem, 3.1vw, 2.7rem); }
+.tg-reveal { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 16px; margin-top: 18px; }
+.tg-reveal img { display: block; width: 64px; height: auto; filter: drop-shadow(0 8px 10px rgba(2, 8, 22, 0.5)); animation: km-star 0.5s var(--ease-deal); }
+.tg-reveal-name { font-family: var(--display); font-size: 1.5rem; line-height: 1.15; color: var(--cream); }
+.tg-reveal-note { font-size: 0.88rem; color: rgba(246, 236, 214, 0.66); }
+.tg-reveal-link { display: inline-block; margin-top: 6px; font-size: 0.9rem; color: var(--gold-2); text-decoration: none; border-bottom: 1px solid rgba(214, 179, 115, 0.4); }
+.tg-reveal-link:hover { border-color: var(--gold-2); }
+.tg-next { font-variant-numeric: tabular-nums; }
+.tg-back { padding: 0; border: 0; background: none; font: inherit; color: var(--gold-2); border-bottom: 1px solid rgba(214, 179, 115, 0.4); cursor: pointer; }
+.tg-back:hover { border-color: var(--gold-2); }
+
+/* ---------- sizes ---------- */
+@media (max-width: 600px) {
+  .km-grid { --w: min(86px, calc((100cqi - 3 * var(--gap)) / 4), calc(15.5svh * 0.685)); }
+  .km-haul ol, .km-found ol { gap: 5px; }
+  .km-board .g-toast { display: block; top: auto; bottom: -50px; }
+  .bb-stuck { white-space: normal; width: max-content; max-width: 86%; }
+
+  .tg-lens { --lh: clamp(200px, 31svh, 260px); }
+  .tg-how { display: none; }
+  .game.tg .g-intro h2 { font-size: 1.8rem; }
+  /* guesses become a row of six small tiles */
+  .tg-guesses { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 14px; padding-top: 14px; }
+  .tg-guesses li { display: grid; grid-template-columns: 1fr; justify-items: center; min-height: 52px; padding: 5px; border-bottom: 3px solid transparent; }
+  .tg-guesses li.is-right { border-bottom-color: #8fd19a; }
+  .tg-guesses li.is-up, .tg-guesses li.is-down, .tg-guesses li.is-suit { border-bottom-color: var(--gold-2); }
+  .tg-guesses li.is-miss { border-bottom-color: rgba(246, 236, 214, 0.25); }
+  .tg-guesses img { width: 26px; }
+  .tg-g-name, .tg-g-fb { display: none; }
+  .tg-suits { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 6px; scrollbar-width: none; }
+  .tg-suits::-webkit-scrollbar { display: none; }
+  .tg-suit { flex: none; }
+  .tg-tile { width: 42px; }
+}

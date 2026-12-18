@@ -35,7 +35,10 @@ export type Suit = {
   tiles: Tile[];
 };
 
-const JAVANESE_NUMBERS = ["siji", "loro", "telu", "papat", "lima", "enem", "pitu", "wolu", "sanga"];
+/** Javanese number words, 1 to 9 */
+export const JAVANESE_NUMBERS = ["siji", "loro", "telu", "papat", "lima", "enem", "pitu", "wolu", "sanga"];
+/** angka Jawa, the Javanese script's digits 1 to 9 */
+export const JAVA_DIGITS = ["꧑", "꧒", "꧓", "꧔", "꧕", "꧖", "꧗", "꧘", "꧙"];
 
 const t = (file: string, slug: string, name: string, note: string, suitId: SuitId): Tile => {
   const [w, h] = SIZES[file];
