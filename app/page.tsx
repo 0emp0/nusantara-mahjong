@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { Arcade } from "@/components/games/Arcade";
-import { CompareSlider } from "@/components/CompareSlider";
 import { FlipTile } from "@/components/FlipTile";
+import { GameSection } from "@/components/games/GameSection";
 import { HeroFan } from "@/components/HeroFan";
-import { NameTileStudio } from "@/components/NameTile";
 import { Scene } from "@/components/Scene";
-import { Steps, TileWall } from "@/components/sections";
+import { TileWall } from "@/components/sections";
 import { SuitBrowser } from "@/components/SuitBrowser";
 import { Accordion, Eyebrow, Paper, ProductCard, SectionHead } from "@/components/ui";
 import { priceLabel } from "@/lib/format";
@@ -61,12 +59,14 @@ export default function Home() {
         <SuitBrowser />
       </Paper>
 
-      <Arcade
+      <GameSection
+        id="baca-angka"
         eyebrow={
           <Eyebrow n={2} light>
             Play
           </Eyebrow>
         }
+        sub="You’ve met the Javanese numerals. Now read them against the clock."
       />
 
       <section className="spotlight">
@@ -96,13 +96,23 @@ export default function Home() {
         </div>
       </section>
 
+      <GameSection
+        id="borobudur"
+        eyebrow={
+          <Eyebrow n={4} light>
+            Play
+          </Eyebrow>
+        }
+        sub="The set, stacked into a temple. Take it apart one pair at a time."
+      />
+
       <section className="split" id="back">
         <div className="flip-stage reveal">
           <FlipTile src={komodo.src} w={komodo.w} h={komodo.h} alt="Green Komodo dragon tile, face up" startFlipped drag />
           <p className="flip-hint">Tap or drag to turn it over</p>
         </div>
         <div className="dark-card reveal">
-          <Eyebrow n={4} light>
+          <Eyebrow n={5} light>
             The back
           </Eyebrow>
           <h2>Face down, it still looks good.</h2>
@@ -131,34 +141,18 @@ export default function Home() {
         </div>
       </section>
 
-      <Paper id="custom">
-        <SectionHead
-          n={5}
-          eyebrow="Custom tiles"
-          title="Put your own picture in the set."
-          sub="A family name on a tile, a company mark on the winds, a favourite animal among the flowers. Send the artwork and it gets the same cream face and gold frame as every other tile."
-        />
-        <div className="custom-grid">
-          <div className="card reveal">
-            <CompareSlider />
-          </div>
-          <div className="card reveal">
-            <NameTileStudio />
-          </div>
-        </div>
-        <Steps />
-        <div className="center-cta reveal">
-          <Link className="btn" href="/shop/custom-set">
-            Design a custom set
-          </Link>
-          <Link className="btn btn-ghost" href="/custom">
-            How custom tiles work <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </Paper>
+      <GameSection
+        id="kembar"
+        eyebrow={
+          <Eyebrow n={6} light>
+            Play
+          </Eyebrow>
+        }
+        sub="Face down, every tile looks the same. Remember which paisley hides which picture."
+      />
 
       <section className="felt" id="set">
-        <SectionHead n={6} light eyebrow="The full set" title={`All ${ALL_TILES.length} designs.`} sub="Tap any tile for a closer look, or open the tile guide for the story behind each suit." />
+        <SectionHead n={7} light eyebrow="The full set" title={`All ${ALL_TILES.length} designs.`} sub="Tap any tile for a closer look, or open the tile guide for the story behind each suit." />
         <TileWall links />
         <div className="center-cta reveal">
           <Link className="btn" href="/tiles">
@@ -167,9 +161,19 @@ export default function Home() {
         </div>
       </section>
 
+      <GameSection
+        id="tebak-gambar"
+        eyebrow={
+          <Eyebrow n={8} light>
+            Play
+          </Eyebrow>
+        }
+        sub={`One of those ${ALL_TILES.length} is hiding behind a close-up. A new one every day.`}
+      />
+
       <Paper id="shop">
-        <SectionHead n={7} eyebrow="Shop" title="Bring the archipelago to the table." sub="Order the set as it is, add your own tiles, or replace one that went missing." />
-        <div className="product-grid">
+        <SectionHead n={9} eyebrow="Shop" title="Bring the archipelago to the table." sub="Order the set as it is, or with your own tiles added. Checkout continues on WhatsApp." />
+        <div className="product-grid product-grid-2">
           {PRODUCTS.map((p) => (
             <ProductCard key={p.slug} p={p} />
           ))}

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { priceLabel, formatPrice } from "@/lib/format";
 import { useCart } from "./CartProvider";
-import { QtyStepper } from "./AddSpareButton";
+import { QtyStepper } from "./QtyStepper";
 
 export function CartDrawer() {
   const { lines, drawerOpen, closeDrawer, setQty, remove, subtotal, count } = useCart();
@@ -74,7 +74,7 @@ export function CartDrawer() {
                 <strong>{subtotal != null ? formatPrice(subtotal) : "Confirmed on reply"}</strong>
               </div>
               <p className="drawer-note">
-                Checkout sends an order request. We reply with the final price, shipping and how to pay. Nothing is charged yet.
+                Checkout opens WhatsApp with your order filled in. We reply there with the final price, shipping and how to pay. Nothing is charged yet.
               </p>
               <Link className="btn btn-block" href="/checkout">
                 Checkout

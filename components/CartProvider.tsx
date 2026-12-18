@@ -2,9 +2,12 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore } from "react";
 import { type CartLine, cartTotals, lineKey } from "@/lib/cart";
+import { PRODUCTS } from "@/lib/products";
 
 const STORAGE_KEY = "nm-cart-v1";
 const EMPTY: CartLine[] = [];
+/* a cart saved before a product was retired (spare tiles) drops those lines */
+const SOLD = new Set(PRODUCTS.map((p) => p.slug));
 
 /* A tiny external store over localStorage, read with useSyncExternalStore so the
    server render (empty cart) and the client agree, and other tabs stay in sync. */
@@ -14,7 +17,8 @@ const listeners = new Set<() => void>();
 function read(): CartLine[] {
   if (cache) return cache;
   try {
-    cache = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    cache = Array.isArray(saved) ? (saved as CartLine[]).filter((l) => SOLD.has(l?.product)) : [];
   } catch {
     cache = [];
   }

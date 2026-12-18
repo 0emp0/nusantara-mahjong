@@ -5,11 +5,9 @@ import { useMemo, useState } from "react";
 import type { Product } from "@/lib/products";
 import { formatPrice, priceLabel } from "@/lib/format";
 import { PRICES } from "@/lib/site";
-import { SUITS, ALL_TILES } from "@/lib/tiles";
 import { useCart } from "./CartProvider";
-import { QtyStepper } from "./AddSpareButton";
 import { NameFields, NameTile, type InkId, INKS } from "./NameTile";
-import { TileImg } from "./TileImg";
+import { QtyStepper } from "./QtyStepper";
 import { asset } from "@/lib/asset";
 
 function OrderNote() {
@@ -181,97 +179,6 @@ export function CustomBuyBox({ product }: { product: Product }) {
         Add to order
       </button>
       <OrderNote />
-    </div>
-  );
-}
-
-/* ---------- spare tiles ---------- */
-export function SparePicker({ product, initial }: { product: Product; initial?: string }) {
-  const { add, openDrawer } = useCart();
-  const [qty, setQty] = useState<Record<string, number>>(initial ? { [initial]: 1 } : {});
-  const chosen = Object.entries(qty).filter(([, n]) => n > 0);
-  const total = chosen.reduce((n, [, q]) => n + q, 0);
-  const unit = product.price;
-
-  const bump = (slug: string, d: number) => setQty((q) => ({ ...q, [slug]: Math.max(0, Math.min(20, (q[slug] ?? 0) + d)) }));
-
-  return (
-    <div className="spares">
-      {SUITS.map((s) => (
-        <section key={s.id} className="spares-group" aria-labelledby={`sp-${s.id}`}>
-          <h3 id={`sp-${s.id}`}>
-            <span className="han" aria-hidden="true">
-              {s.han}
-            </span>
-            {s.name}
-          </h3>
-          <div className="spares-grid">
-            {s.tiles.map((t) => {
-              const n = qty[t.slug] ?? 0;
-              return (
-                <div key={t.slug} className={`spare ${n ? "is-on" : ""}`}>
-                  <button type="button" className="spare-tile" onClick={() => bump(t.slug, 1)} aria-label={`Add one ${t.name}`}>
-                    <TileImg tile={t} />
-                    {n > 0 && <span className="spare-badge">{n}</span>}
-                  </button>
-                  <span className="spare-name">{t.name}</span>
-                  {n > 0 && (
-                    <span className="spare-ctrl">
-                      <button type="button" onClick={() => bump(t.slug, -1)} aria-label={`One fewer ${t.name}`}>
-                        −
-                      </button>
-                      <button type="button" onClick={() => bump(t.slug, 1)} aria-label={`One more ${t.name}`}>
-                        +
-                      </button>
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      ))}
-
-      <div className={`spares-bar ${total ? "is-on" : ""}`}>
-        <p>
-          {total ? (
-            <>
-              <strong>
-                {total} tile{total === 1 ? "" : "s"}
-              </strong>{" "}
-              selected{unit != null ? ` · ${formatPrice(unit * total)}` : ""}
-            </>
-          ) : (
-            "Tap tiles to choose spares"
-          )}
-        </p>
-        <button
-          type="button"
-          className="btn"
-          disabled={!total}
-          onClick={() => {
-            chosen.forEach(([slug, n]) => {
-              const t = ALL_TILES.find((x) => x.slug === slug)!;
-              add(
-                {
-                  product: product.slug,
-                  title: `Spare tile: ${t.name}`,
-                  detail: t.note,
-                  options: { tile: t.slug },
-                  image: t.src,
-                  unitPrice: unit,
-                  qty: n,
-                },
-                { open: false }
-              );
-            });
-            setQty({});
-            openDrawer();
-          }}
-        >
-          Add to order
-        </button>
-      </div>
     </div>
   );
 }

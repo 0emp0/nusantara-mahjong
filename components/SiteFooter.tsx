@@ -9,7 +9,6 @@ const COLS = [
     links: [
       { href: "/shop/nusantara-set", label: "The Nusantara Set" },
       { href: "/shop/custom-set", label: "The Custom Set" },
-      { href: "/shop/spare-tiles", label: "Spare tiles" },
       { href: "/shop", label: "All products" },
     ],
   },

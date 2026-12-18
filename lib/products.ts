@@ -1,11 +1,11 @@
 import { PRICES } from "./site";
 import { SET_TOTAL } from "./tiles";
 
-export type SceneId = "fan" | "wall" | "komodo" | "back" | "flowers" | "winds" | "fruit" | "custom" | "name" | "spares" | "aksara";
+export type SceneId = "fan" | "wall" | "komodo" | "back" | "flowers" | "winds" | "fruit" | "custom" | "name" | "scatter" | "aksara";
 
 export type Product = {
   slug: string;
-  kind: "set" | "custom" | "spares";
+  kind: "set" | "custom";
   name: string;
   short: string;
   tagline: string;
@@ -23,7 +23,7 @@ export type Product = {
 const ORDERING = {
   title: "Ordering and payment",
   body:
-    "Checkout sends us an order request with everything you've chosen. We reply to confirm the final price, shipping cost and timing, and how to pay. Nothing is charged until you've agreed.",
+    "Checkout opens WhatsApp with your order filled in. Send it, and we reply there to confirm the final price, shipping cost and timing, and how to pay. Nothing is charged until you've agreed.",
 };
 
 export const PRODUCTS: Product[] = [
@@ -109,34 +109,6 @@ export const PRODUCTS: Product[] = [
       {
         q: "Will I see the tiles before they're made?",
         a: "Yes. You get a proof of every custom tile and nothing is made until you approve it.",
-      },
-    ],
-  },
-  {
-    slug: "spare-tiles",
-    kind: "spares",
-    name: "Spare Tiles",
-    short: "Spare Tiles",
-    tagline: "Lost one under the sofa? Replace any tile in the set.",
-    price: PRICES["spare-tile"],
-    priceUnit: "per tile",
-    scenes: ["spares", "aksara", "fruit"],
-    highlights: [
-      "Any of the 47 designs",
-      "Matched to the set's face and back",
-      "Order one tile or a handful",
-    ],
-    details: [
-      {
-        title: "Matching",
-        body: "Spare tiles use the same artwork, face and paisley back as the full set, so they disappear back into the wall.",
-      },
-      ORDERING,
-    ],
-    faq: [
-      {
-        q: "Can I order extra Jokers?",
-        a: "Yes. Choose the Joker in the tile picker and set how many you need.",
       },
     ],
   },

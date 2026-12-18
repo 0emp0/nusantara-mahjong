@@ -4,7 +4,6 @@ import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { ALL_TILES, SUIT_BY_ID } from "@/lib/tiles";
 import { FlipTile } from "./FlipTile";
-import { AddSpareButton } from "./AddSpareButton";
 
 type Ctx = { open: (slug: string) => void };
 const LightboxCtx = createContext<Ctx>({ open: () => {} });
@@ -101,7 +100,9 @@ export function LightboxProvider({ children }: { children: React.ReactNode }) {
                   <Link href={`/tiles/${tile.slug}`} className="btn btn-ghost-light" onClick={close}>
                     Tile page <span aria-hidden="true">→</span>
                   </Link>
-                  <AddSpareButton slug={tile.slug} compact />
+                  <Link href="/shop/nusantara-set" className="btn btn-small btn-outline-light" onClick={close}>
+                    Shop the set
+                  </Link>
                 </div>
                 <p className="lb-count">
                   Tile {index! + 1} of {ALL_TILES.length}. Tap the tile to see its back.
