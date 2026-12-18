@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { Product } from "@/lib/products";
 import { priceLabel } from "@/lib/format";
+import { JAVA_DIGITS as JV } from "@/lib/tiles";
 import { Scene } from "./Scene";
-
-const JV = ["꧑", "꧒", "꧓", "꧔", "꧕", "꧖", "꧗", "꧘", "꧙"];
 
 export function Eyebrow({ n, children, light = false }: { n?: number; children: React.ReactNode; light?: boolean }) {
   return (

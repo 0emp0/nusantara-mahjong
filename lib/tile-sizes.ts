@@ -9,14 +9,23 @@ export const SIZES: Record<string, [number, number]> = {
   "bamboo-7": [248, 378],
   "bamboo-8": [248, 376],
   "bamboo-9": [247, 377],
+  "char-1-bare": [248, 372],
   "char-1": [248, 372],
+  "char-2-bare": [249, 372],
   "char-2": [249, 372],
+  "char-3-bare": [248, 373],
   "char-3": [248, 373],
+  "char-4-bare": [248, 375],
   "char-4": [248, 375],
+  "char-5-bare": [249, 376],
   "char-5": [249, 376],
+  "char-6-bare": [248, 376],
   "char-6": [248, 376],
+  "char-7-bare": [248, 376],
   "char-7": [248, 376],
+  "char-8-bare": [248, 376],
   "char-8": [248, 376],
+  "char-9-bare": [248, 376],
   "char-9": [248, 376],
   "dots-1": [315, 390],
   "dots-2": [315, 390],
@@ -52,3 +61,6 @@ export const SIZES: Record<string, [number, number]> = {
   "tile-blank": [389, 568],
   "tile-back": [343, 449],
 };
+
+/** Every tile in public/assets/uniform (tools/uniform.py) is this size. */
+export const UNIFORM: [number, number] = [200, 292];

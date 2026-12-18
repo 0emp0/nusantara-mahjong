@@ -28,7 +28,7 @@ with `BASE_PATH=/nusantara-mahjong`. Raw image URLs go through `asset()` in
 
 | Route | What it is |
 | --- | --- |
-| `/` | Home: hero fan, suit browser, set spotlight, flip-to-back, custom tiles, all 47 designs, shop, FAQ |
+| `/` | Home: hero fan, suit browser, four tile games, set spotlight, flip-to-back, custom tiles, all 47 designs, shop, FAQ |
 | `/shop` | All products |
 | `/shop/nusantara-set` | The full set: gallery, quantity, what's in the set, details |
 | `/shop/custom-set` | Configurator: full set or tiles only, names (live preview) or artwork, count, placement |
@@ -90,7 +90,24 @@ The pipeline:
    - redraws the missing "4" on Spring and the faded "4" on blue flower 4
    - repairs the garbled "SP" in SPRING
 3. `extras.py` builds the seamless paisley background, the tile back and the blank tile.
-4. `sizes.py` writes `lib/tile-sizes.ts`, so `width`/`height` attributes always match the files.
+4. `bare.py` writes `char-1-bare` … `char-9-bare`: the aksara tiles with the printed corner number painted out, for Baca Angka.
+5. `uniform.py` redraws all 47 designs on the blank tile into `public/assets/uniform/`, so the games that stack or grid tiles get one shape (the art ranges from 0.54 to 0.82 wide-to-tall). Each face is cropped inside its gold frame (the frameless winds by their ink), scaled to the blank's frame, and its paper flattened to the blank's colour.
+6. `sizes.py` writes `lib/tile-sizes.ts`, so `width`/`height` attributes always match the files.
+
+## The games
+
+The home page has a games section (`components/games/Arcade.tsx`): a row of game cards to pick from, with the picked game below. Baca Angka is the default and renders with the page; the others load when picked. A link to `#play-<id>` (e.g. `#play-tebak-gambar`) opens that game, and the share buttons use these links.
+
+| Game | What it is |
+| --- | --- |
+| **Baca Angka** (`baca-angka`) | 30 seconds of aksara Jawa tiles: tap the number each shows. Each tile is stacked over its `-bare` copy and the original fades, so the printed corner number fades numeral by numeral as the player learns it. |
+| **Borobudur** (`borobudur`) | Tile solitaire on a 46-tile stepped temple. Deals are built backwards so every one can be cleared (`lib/solitaire.ts`); Shuffle rescues a stuck board, and if only stacked tiles are left they settle onto the base terrace. Hint, Undo, best time. |
+| **Tebak Gambar** (`tebak-gambar`) | One close-up a day (`components/games/daily.ts`: day 1 is 1 Dec 2026, all 47 tiles come round before any repeats). Pick a suit, then a tile; each wrong guess zooms out and says right suit / higher / lower. Six guesses, a daily streak, shareable result, unlimited practice rounds. |
+| **Kembar** (`kembar`) | Memory: eight pairs face down on their paisley backs. Each pair found names its tile; the result links to each tile's page. |
+
+- Saved progress (best scores, Baca Angka's per-numeral progress, the daily results and streak, the sound setting) lives in `localStorage` via `lib/game-saves.ts`; the picker shows each game's best from there.
+- Sound is an angklung synthesised with Web Audio in `lib/angklung.ts`; there are no audio files.
+- Rules, timings and ranks are constants at the top of each game component.
 
 There are no product photos yet. Product imagery is composed from the real tile art (`components/Scene.tsx`). Swap in photography once it exists.
 

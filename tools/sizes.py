@@ -1,4 +1,7 @@
-"""Write lib/tile-sizes.ts from the WebP files in public/assets."""
+"""Write lib/tile-sizes.ts from the WebP files in public/assets.
+
+The uniform tiles (public/assets/uniform) all share one size, written as UNIFORM.
+"""
 import glob, json, os
 from PIL import Image
 
@@ -14,4 +17,7 @@ with open("lib/tile-sizes.ts", "w") as fh:
     for k, (w, h) in sizes.items():
         fh.write(f'  "{k}": [{w}, {h}],\n')
     fh.write("};\n")
+    with Image.open(sorted(glob.glob("public/assets/uniform/*.webp"))[0]) as im:
+        fh.write("\n/** Every tile in public/assets/uniform (tools/uniform.py) is this size. */\n")
+        fh.write(f"export const UNIFORM: [number, number] = [{im.width}, {im.height}];\n")
 print(len(sizes), "sizes written to lib/tile-sizes.ts")
