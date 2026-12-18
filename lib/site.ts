@@ -20,7 +20,7 @@ export const SITE = {
   contact: {
     email: "hello@example.com" as string | null,
     /** International format, digits only, e.g. "6281234567890". */
-    whatsapp: null as string | null,
+    whatsapp: "6282111111158" as string | null,
     instagram: null as string | null,
   },
 
@@ -38,8 +38,6 @@ export const PRICES: Record<string, number | null> = {
   "custom-set": null,
   /** per extra custom tile, on top of the base */
   "custom-tile": null,
-  /** per spare tile */
-  "spare-tile": null,
 };
 
 /**

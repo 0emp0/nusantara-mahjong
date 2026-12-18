@@ -99,8 +99,8 @@ export const SCENES: Record<SceneId, SceneDef> = {
     name: { x: 37, y: 51, w: 34, r: -6, text: "Wijaya", sub: "Imlek 2027" },
     items: [{ file: "joker", x: 65, y: 49, w: 32, r: 6, z: 2 }],
   },
-  spares: {
-    label: "Any tile, as a spare",
+  scatter: {
+    label: "A handful of tiles",
     bg: "felt",
     items: [
       { file: "bamboo-5", x: 21, y: 30, w: 18, r: -12 },

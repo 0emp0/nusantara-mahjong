@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <section className="not-found">
       <div className="not-found-scene">
-        <Scene id="spares" eager />
+        <Scene id="scatter" eager />
       </div>
       <div className="dark-card">
         <p className="eyebrow eyebrow-light">404</p>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { formatPrice, priceLabel } from "@/lib/format";
 import { useCart } from "./CartProvider";
-import { QtyStepper } from "./AddSpareButton";
+import { QtyStepper } from "./QtyStepper";
 
 export function CartView() {
   const { lines, ready, setQty, remove, subtotal, count } = useCart();
@@ -60,7 +60,7 @@ export function CartView() {
           <span>Subtotal</span>
           <span>{subtotal != null ? formatPrice(subtotal) : "Confirmed on reply"}</span>
         </div>
-        <p className="summary-note">Checkout sends an order request. We reply with the final price, shipping and how to pay. Nothing is charged yet.</p>
+        <p className="summary-note">Checkout opens WhatsApp with your order filled in. We reply there with the final price, shipping and how to pay. Nothing is charged yet.</p>
         <Link className="btn btn-block" href="/checkout">
           Checkout
         </Link>

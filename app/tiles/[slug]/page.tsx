@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AddSpareButton } from "@/components/AddSpareButton";
 import { FlipTile } from "@/components/FlipTile";
 import { TileImg } from "@/components/TileImg";
 import { Breadcrumbs } from "@/components/ui";
@@ -71,7 +70,6 @@ export default async function TilePage({ params }: PageProps<"/tiles/[slug]">) {
             <Link className="btn" href="/shop/nusantara-set">
               Shop the full set
             </Link>
-            <AddSpareButton slug={tile.slug} compact />
           </div>
           <nav className="tile-page-pager" aria-label="Other tiles">
             <Link href={`/tiles/${prev.slug}`} rel="prev">

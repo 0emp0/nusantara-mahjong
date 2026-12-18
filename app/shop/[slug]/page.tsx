@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CustomBuyBox, SetBuyBox, SparePicker } from "@/components/BuyBox";
+import { CustomBuyBox, SetBuyBox } from "@/components/BuyBox";
 import { ProductGallery } from "@/components/ProductGallery";
 import { Scene, SCENES } from "@/components/Scene";
 import { Steps } from "@/components/sections";
@@ -60,27 +60,13 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
             {price}
             {p.price == null && <small>We quote when you send your order</small>}
           </p>
-          {p.kind !== "spares" && (
-            <ul className="pdp-highlights">
-              {p.highlights.map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
-          )}
+          <ul className="pdp-highlights">
+            {p.highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
           {p.kind === "set" && <SetBuyBox product={p} />}
           {p.kind === "custom" && <CustomBuyBox product={p} />}
-          {p.kind === "spares" && (
-            <>
-              <ul className="pdp-highlights">
-                {p.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-              <a className="btn btn-block" href="#pick">
-                Choose your tiles
-              </a>
-            </>
-          )}
           <div className="pdp-trust">
             <p>
               <strong>Order request</strong>
@@ -91,19 +77,12 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
               Every suit maps one-to-one
             </p>
             <p>
-              <strong>Spares</strong>
-              Any tile can be replaced
+              <strong>On WhatsApp</strong>
+              Checkout opens a chat with us
             </p>
           </div>
         </div>
       </div>
-
-      {p.kind === "spares" && (
-        <Paper id="pick" className="pdp-section">
-          <SectionHead eyebrow="Pick your spares" title="Tap the tiles you need." sub="Tap a tile to add one, and use + and − to change the count." />
-          <SparePicker product={p} />
-        </Paper>
-      )}
 
       {p.kind === "set" && (
         <Paper className="pdp-section">

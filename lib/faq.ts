@@ -49,15 +49,11 @@ export const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] 
     items: [
       {
         q: "How does ordering work?",
-        a: "Add what you want and check out. That sends us an order request rather than taking a payment. We reply with the final price, shipping cost, timing and how to pay. Nothing is charged until you've agreed.",
+        a: "Add a set to your order and check out. Checkout opens WhatsApp with your order filled in, rather than taking a payment. Send it, and we reply with the final price, shipping cost, timing and how to pay. Nothing is charged until you've agreed.",
       },
       {
         q: "Do you ship outside Indonesia?",
         a: "Tell us where the set is going in your request and we'll confirm shipping options and cost when we reply.",
-      },
-      {
-        q: "I lost a tile. Can I replace it?",
-        a: "Yes. Every design is available as a spare tile, Jokers included.",
       },
     ],
   },

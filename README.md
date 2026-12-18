@@ -28,17 +28,16 @@ with `BASE_PATH=/nusantara-mahjong`. Raw image URLs go through `asset()` in
 
 | Route | What it is |
 | --- | --- |
-| `/` | Home: hero fan, suit browser, four tile games, set spotlight, flip-to-back, custom tiles, all 47 designs, shop, FAQ |
+| `/` | Home: hero fan, suit browser, set spotlight, flip-to-back, all 47 designs, shop and FAQ, with a tile game after the suits, the set, the back and the full set |
 | `/shop` | All products |
 | `/shop/nusantara-set` | The full set: gallery, quantity, what's in the set, details |
 | `/shop/custom-set` | Configurator: full set or tiles only, names (live preview) or artwork, count, placement |
-| `/shop/spare-tiles` | Pick any of the 47 designs as spares |
 | `/tiles` | Tile guide: classic → Nusantara map, every suit with its story, Javanese numeral cheat sheet |
-| `/tiles/[slug]` | One page per tile (47, statically generated) with flip, story and a spare button |
+| `/tiles/[slug]` | One page per tile (47, statically generated) with flip and story |
 | `/custom` | How custom tiles work: compare slider, name tile, ideas, steps |
 | `/story` | The concept behind the set |
 | `/faq`, `/shipping-returns`, `/contact` | Help pages |
-| `/cart`, `/checkout` | Order review and the order-request form |
+| `/cart`, `/checkout` | Order review and the order form, which hands off to WhatsApp |
 
 Every page also has a sitemap and robots entry, per-page metadata, an Open Graph
 card (`public/og.jpg`), JSON-LD for products and the FAQ, and a 404 page.
@@ -47,8 +46,8 @@ card (`public/og.jpg`), JSON-LD for products and the FAQ, and a 404 page.
 
 There's no payment step yet, because no prices or payment provider have been set.
 
-1. The cart (stored in `localStorage`) collects products, custom-tile settings and spares.
-2. Checkout builds an order request with a reference like `NM-261217-AB12` and opens WhatsApp (if a number is set) or email, with the order filled in.
+1. The cart (stored in `localStorage`) collects sets only: the Nusantara Set and the Custom Set with its custom-tile settings. Single tiles aren't sold.
+2. Checkout builds an order request with a reference like `NM-261217-AB12` and opens WhatsApp (+62 821-1111-1158) with the order filled in. Email is the fallback only if no WhatsApp number is set.
 3. Optional webhook: if `NEXT_PUBLIC_ORDER_WEBHOOK_URL` is set at build time, the browser also POSTs the order as JSON to it, e.g. an n8n, Make, Zapier or GHL webhook. Orders then land in your CRM even if the customer never presses send. It's sent as `text/plain` to avoid CORS preflight, so parse the body as JSON on the receiving side. In the workflow, uncomment the line and add a repo variable `ORDER_WEBHOOK_URL`.
 
 Taking real payments needs a server or a hosted checkout (Midtrans, Xendit or Stripe Payment Links). GitHub Pages is static only, so that would mean moving hosting (e.g. to Vercel) or linking out to the provider's checkout.
@@ -59,7 +58,7 @@ All store settings live in **`lib/site.ts`**:
 
 - **`brand`**: "Nusantara Mahjong" is a working name.
 - **`url`**: the public URL, used for the sitemap and social cards. It defaults to the GitHub Pages address and can be overridden with `NEXT_PUBLIC_SITE_URL`.
-- **`contact.email` / `contact.whatsapp` / `contact.instagram`**: the email is currently `hello@example.com`. Set a WhatsApp number to switch checkout to WhatsApp.
+- **`contact.email` / `contact.whatsapp` / `contact.instagram`**: WhatsApp is `6282111111158`, where checkout and the contact form send. The email is still the placeholder `hello@example.com`.
 - **`PRICES`**: every price is `null`, which shows "Price on request" and makes checkout a quote request. Fill the numbers in IDR and prices, totals and the custom-set estimate appear everywhere.
 
 Content that still needs confirming:
@@ -67,7 +66,7 @@ Content that still needs confirming:
 - **Tile counts** (`lib/tiles.ts` → `SET_CONTENTS`): 148 tiles plus Jokers is the standard four-copy layout, not a confirmed spec. The number of Jokers is unknown.
 - **Captions**: landmark 2, 6 and 8, the two white blue flowers and the wind scenes use generic captions because the art doesn't make the subject certain.
 - **Policies** (`app/shipping-returns`, `lib/faq.ts`): written as process with no promised timings. Replace with the real policy.
-- **Custom-order steps** and the **spare tiles** product describe a likely offering. Confirm both exist.
+- **Custom-order steps** describe a likely offering. Confirm it exists.
 - **The paisley tile back** is inferred: it's the exact size of the orangutan tile (343×449). The site presents it as the back of every tile.
 - **No materials, dimensions, reviews or founder story** are stated anywhere, since none were provided.
 
@@ -96,7 +95,7 @@ The pipeline:
 
 ## The games
 
-The home page has a games section (`components/games/Arcade.tsx`): a row of game cards to pick from, with the picked game below. Baca Angka is the default and renders with the page; the others load when picked. A link to `#play-<id>` (e.g. `#play-tebak-gambar`) opens that game, and the share buttons use these links.
+Each game is its own section of the home page (`components/games/GameSection.tsx`), placed after the section it plays off: Baca Angka after the suits, Borobudur after the set, Kembar after the tile back, Tebak Gambar after the full set. Baca Angka renders with the page; the others load once the page is up. A link to `#play-<id>` (e.g. `#play-tebak-gambar`) lands on that game, and the share buttons use these links.
 
 | Game | What it is |
 | --- | --- |
@@ -105,7 +104,7 @@ The home page has a games section (`components/games/Arcade.tsx`): a row of game
 | **Tebak Gambar** (`tebak-gambar`) | One close-up a day (`components/games/daily.ts`: day 1 is 1 Dec 2026, all 47 tiles come round before any repeats). Pick a suit, then a tile; each wrong guess zooms out and says right suit / higher / lower. Six guesses, a daily streak, shareable result, unlimited practice rounds. |
 | **Kembar** (`kembar`) | Memory: eight pairs face down on their paisley backs. Each pair found names its tile; the result links to each tile's page. |
 
-- Saved progress (best scores, Baca Angka's per-numeral progress, the daily results and streak, the sound setting) lives in `localStorage` via `lib/game-saves.ts`; the picker shows each game's best from there.
+- Saved progress (best scores, Baca Angka's per-numeral progress, the daily results and streak, the sound setting) lives in `localStorage` via `lib/game-saves.ts`.
 - Sound is an angklung synthesised with Web Audio in `lib/angklung.ts`; there are no audio files.
 - Rules, timings and ranks are constants at the top of each game component.
 

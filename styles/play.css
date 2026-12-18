@@ -1,181 +1,18 @@
-/* The games section on the home page (components/games): the picker, the
+/* The game sections on the home page (components/games): the section, the
    shell every game shares, and Baca Angka. The other games are in games.css.
    Games are played straight on the site's paisley backdrop, next to a dark
    card for the copy, score and result. */
 
-/* ---------- the section and the picker ---------- */
-.arcade {
+/* ---------- a game's section ---------- */
+.play {
   width: min(1180px, calc(100% - 2 * var(--gutter)));
   margin: clamp(64px, 9vw, 120px) auto;
   color: var(--cream);
 }
 
-.arcade-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin-bottom: 18px; }
-.arcade-head .eyebrow { margin: 0; }
-.arcade-sub { font-size: 0.95rem; color: rgba(246, 236, 214, 0.78); text-shadow: 0 1px 10px rgba(5, 12, 28, 0.9); }
-
-.arcade-rail { position: relative; margin-bottom: clamp(24px, 3.5vw, 40px); }
-.arcade-picker {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(250px, 1fr);
-  gap: 14px;
-  padding: 6px 4px 16px;
-  margin: -6px -4px -16px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 4px;
-  scrollbar-width: none;
-}
-.arcade-picker::-webkit-scrollbar { display: none; }
-
-.arcade-pick {
-  --c: 16px;
-  position: relative;
-  display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-  align-items: center;
-  column-gap: 14px;
-  min-height: 112px;
-  padding: 14px 16px 14px 12px;
-  border: 0;
-  border-radius: var(--c);
-  corner-shape: bevel;
-  background: linear-gradient(180deg, rgba(14, 28, 58, 0.9), rgba(9, 19, 41, 0.94));
-  box-shadow: inset 0 0 0 1px rgba(214, 179, 115, 0.28), 0 10px 24px rgba(2, 8, 22, 0.35);
-  color: var(--cream);
-  text-align: left;
-  cursor: pointer;
-  scroll-snap-align: start;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s, background-color 0.25s;
-}
-.arcade-pick:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(214, 179, 115, 0.55), 0 14px 28px rgba(2, 8, 22, 0.45); }
-.arcade-pick:focus-visible { outline: 3px solid var(--gold-2); outline-offset: 3px; }
-.arcade-pick[aria-selected="true"] {
-  background: linear-gradient(180deg, #1f3a6b, #142a50);
-  box-shadow: inset 0 0 0 1.5px var(--gold-2), 0 0 0 4px rgba(214, 179, 115, 0.16), 0 16px 30px rgba(2, 8, 22, 0.5);
-}
-
-.arcade-art { grid-row: 1 / span 2; position: relative; width: 78px; height: 84px; }
-.arcade-text { display: grid; gap: 1px; min-width: 0; }
-.arcade-kind { font-size: 0.64rem; font-weight: 650; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-2); }
-.arcade-text strong { font-family: var(--display); font-size: 1.32rem; font-weight: 500; line-height: 1.12; }
-.arcade-en { font-size: 0.84rem; color: rgba(246, 236, 214, 0.66); }
-.arcade-badge {
-  grid-column: 2;
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(246, 236, 214, 0.07);
-  box-shadow: inset 0 0 0 1px rgba(214, 179, 115, 0.3);
-  font-size: 0.72rem;
-  font-weight: 600;
-  white-space: nowrap;
-  color: rgba(246, 236, 214, 0.82);
-}
-.arcade-badge.is-done { color: var(--gold-2); }
-.arcade-badge.is-fresh { background: var(--red); box-shadow: none; color: #fff6e6; }
-.arcade-badge.is-fresh::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fff6e6;
-  animation: g-throb 0.9s ease-in-out infinite alternate;
-}
-
-.arcade-nudge {
-  position: absolute;
-  top: 50%;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0 0 3px;
-  border: 0;
-  border-radius: 50%;
-  translate: 0 -50%;
-  background: var(--cream);
-  color: var(--ink);
-  font-size: 1.7rem;
-  line-height: 1;
-  box-shadow: 0 6px 16px rgba(2, 8, 22, 0.5);
-  cursor: pointer;
-}
-.arcade-nudge.is-prev { left: -14px; }
-.arcade-nudge.is-next { right: -14px; }
-.arcade-nudge:focus-visible { outline: 3px solid var(--gold-2); outline-offset: 2px; }
-
-.arcade-game { animation: g-in 0.45s var(--ease-out) both; }
-
-/* card art: small arrangements of real tiles */
-.arcade-art img { position: absolute; display: block; height: auto; filter: drop-shadow(0 6px 6px rgba(2, 8, 22, 0.5)); }
-.art-baca .art-tile { left: 10px; top: 4px; width: 48px; rotate: -6deg; }
-.art-key {
-  position: absolute;
-  right: 4px;
-  bottom: 6px;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 32px;
-  border-radius: 6px;
-  background: linear-gradient(180deg, #fffaf0, #f0e2c4);
-  box-shadow: inset 0 0 0 1px rgba(180, 138, 74, 0.6), 0 3px 0 #c4a874, 0 6px 8px rgba(2, 8, 22, 0.5);
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: var(--ink);
-}
-.art-temple .art-t { width: 22px; }
-.art-t0 { left: 6px; top: 50px; }
-.art-t1 { left: 28px; top: 50px; }
-.art-t2 { left: 50px; top: 50px; }
-.art-t3 { left: 17px; top: 27px; }
-.art-t4 { left: 39px; top: 27px; }
-.art-t5 { left: 28px; top: 4px; }
-.art-lens .art-tile { left: 8px; top: 4px; width: 48px; rotate: -4deg; }
-.art-glass {
-  position: absolute;
-  right: 2px;
-  bottom: 2px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #f4ead5 center 45% / 170px auto no-repeat;
-  box-shadow: 0 0 0 2px var(--gold-2), 0 0 0 4px rgba(9, 19, 41, 0.9), 0 8px 12px rgba(2, 8, 22, 0.55), inset 0 0 8px rgba(0, 0, 0, 0.35);
-}
-.art-glass::after {
-  content: "";
-  position: absolute;
-  right: -11px;
-  bottom: -7px;
-  width: 14px;
-  height: 5px;
-  border-radius: 3px;
-  rotate: 45deg;
-  background: var(--gold-2);
-}
-.art-pair .art-back,
-.art-pair .art-tile { position: absolute; width: 44px; aspect-ratio: 200 / 292; }
-.art-pair .art-back {
-  left: 4px;
-  top: 10px;
-  rotate: -9deg;
-  border-radius: 7% / 5%;
-  corner-shape: bevel;
-  background: url("../public/assets/tile-back.webp") center / cover, #e2cfaa;
-  box-shadow: inset 0 0 0 3px #efe2c6, 0 6px 8px rgba(2, 8, 22, 0.5);
-}
-.art-pair .art-tile { left: 30px; top: 6px; rotate: 7deg; }
+.play-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin-bottom: clamp(18px, 2.6vw, 30px); }
+.play-head .eyebrow { margin: 0; }
+.play-sub { font-size: 0.98rem; color: rgba(246, 236, 214, 0.82); text-shadow: 0 1px 10px rgba(5, 12, 28, 0.9); }
 
 /* ---------- the shell every game shares ---------- */
 .game {
@@ -755,20 +592,11 @@
 @media (max-width: 1000px) {
   .game { grid-template-columns: minmax(0, 1fr); gap: 20px; min-height: 0; max-width: 720px; margin-inline: auto; }
   .g-stage { min-height: 0; padding-block: 12px; }
-  .arcade-nudge.is-prev { left: -6px; }
-  .arcade-nudge.is-next { right: -6px; }
 }
 
 @media (max-width: 600px) {
   .game { gap: 14px; }
-  .arcade-head { margin-bottom: 14px; }
-  .arcade-picker {
-    grid-auto-columns: min(78%, 280px);
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    scroll-padding-inline: var(--gutter);
-  }
-  .arcade-nudge { display: none; }
+  .play-head { margin-bottom: 14px; }
   .ba-board {
     --tw: min(34vw, 20svh);
     --pw: 46px;

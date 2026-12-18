@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { newOrderRef, type OrderRequest } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { mailtoLink, orderMessage, sendToWebhook, whatsappLink } from "@/lib/order-message";
@@ -9,12 +9,36 @@ import { SITE } from "@/lib/site";
 import { useCart } from "./CartProvider";
 
 const LAST_ORDER = "nm-last-order";
+type Sent = { order: OrderRequest; text: string };
+
+/* Checkout leaves the site for WhatsApp. Coming back (the back button, or the
+   tab left open) the cart is empty, so show this session's order again rather
+   than "nothing to check out". */
+const noSubscribe = () => () => {};
+function readLast() {
+  try {
+    return sessionStorage.getItem(LAST_ORDER);
+  } catch {
+    return null;
+  }
+}
+function parseLast(raw: string | null): Sent | null {
+  if (!raw) return null;
+  try {
+    const v = JSON.parse(raw);
+    return v?.order?.ref && typeof v.text === "string" ? v : null;
+  } catch {
+    return null;
+  }
+}
 
 export function Checkout() {
   const { lines, ready, subtotal, clear } = useCart();
   const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState<{ order: OrderRequest; text: string } | null>(null);
+  const [justSent, setSent] = useState<Sent | null>(null);
   const [copied, setCopied] = useState(false);
+  const last = useSyncExternalStore(noSubscribe, readLast, () => null);
+  const sent = justSent ?? (ready && !lines.length ? parseLast(last) : null);
 
   if (sent) {
     const wa = whatsappLink(sent.text);
@@ -25,11 +49,14 @@ export function Checkout() {
         <h2>Terima kasih, {sent.order.customer.name.split(" ")[0]}.</h2>
         <p className="sent-ref">{sent.order.ref}</p>
         <p>
-          {wa || mail
-            ? "Your WhatsApp or email app should have opened with the order filled in. Press send there. If it didn’t open, use a button below."
-            : "Copy the order below and send it to us."}{" "}
+          {wa
+            ? "WhatsApp should have opened with your order filled in. Press send there. If it didn’t open, use the button below."
+            : mail
+              ? "Your email app should have opened with the order filled in. Press send there. If it didn’t open, use a button below."
+              : "Copy the order below and send it to us."}{" "}
           We’ll reply with the final price, shipping and how to pay.
         </p>
+        {wa && <p className="sent-to">Our WhatsApp: +{SITE.contact.whatsapp}</p>}
         <pre>{sent.text}</pre>
         <div className="sent-actions">
           {wa && (
@@ -37,8 +64,8 @@ export function Checkout() {
               Send on WhatsApp
             </a>
           )}
-          {mail && (
-            <a className={wa ? "btn btn-outline" : "btn"} href={mail}>
+          {!wa && mail && (
+            <a className="btn" href={mail}>
               Send by email
             </a>
           )}
@@ -172,7 +199,7 @@ export function Checkout() {
         </div>
 
         <button className="btn btn-block" type="submit" disabled={sending}>
-          {sending ? "Preparing…" : "Send order request"}
+          {sending ? "Preparing…" : SITE.contact.whatsapp ? "Continue to WhatsApp" : "Send order request"}
         </button>
       </form>
 
