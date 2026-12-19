@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CompareSlider } from "@/components/CompareSlider";
-import { NameTileStudio } from "@/components/NameTile";
 import { Scene } from "@/components/Scene";
 import { Steps } from "@/components/sections";
 import { Accordion, PageHero, Paper, SectionHead } from "@/components/ui";
@@ -37,20 +35,8 @@ export default function CustomPage() {
         </div>
       </PageHero>
 
-      <Paper>
-        <SectionHead n={1} eyebrow="Try it" title="See it on a tile." sub="Drag the slider to compare flat artwork with a finished tile, or type a name to see a name tile." />
-        <div className="custom-grid">
-          <div className="card reveal">
-            <CompareSlider />
-          </div>
-          <div className="card reveal">
-            <NameTileStudio />
-          </div>
-        </div>
-      </Paper>
-
       <section className="ideas">
-        <SectionHead n={2} light eyebrow="Ideas" title="What people put on them" />
+        <SectionHead n={1} light eyebrow="Ideas" title="What people put on them" />
         <div className="ideas-grid">
           {IDEAS.map((it) => (
             <article key={it.title} className="idea reveal">
@@ -63,7 +49,7 @@ export default function CustomPage() {
       </section>
 
       <Paper>
-        <SectionHead n={3} eyebrow="How it works" title="From idea to tile in three steps." />
+        <SectionHead n={2} eyebrow="How it works" title="From idea to tile in three steps." />
         <Steps />
         <div className="custom-faq reveal">
           <Accordion items={FAQ_GROUPS[1].items} />

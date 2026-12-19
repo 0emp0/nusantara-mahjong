@@ -37,7 +37,7 @@ with `BASE_PATH=/nusantara-mahjong`. Raw image URLs go through `asset()` in
 | `/custom` | How custom tiles work: compare slider, name tile, ideas, steps |
 | `/story` | The concept behind the set |
 | `/faq`, `/shipping-returns`, `/contact` | Help pages |
-| `/cart`, `/checkout` | Order review and the order form, which hands off to WhatsApp |
+| `/cart`, `/checkout` | Order review, then a button that hands the order off to WhatsApp |
 
 Every page also has a sitemap and robots entry, per-page metadata, an Open Graph
 card (`public/og.jpg`), JSON-LD for products and the FAQ, and a 404 page.

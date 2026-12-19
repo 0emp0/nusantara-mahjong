@@ -8,24 +8,13 @@ export function orderMessage(o: OrderRequest) {
     const price = l.unitPrice != null ? ` — ${formatPrice(l.unitPrice * l.qty)}` : "";
     return `• ${l.qty} × ${l.title}${l.detail ? ` (${l.detail})` : ""}${price}`;
   });
-  const ship = [o.shipping.address, o.shipping.city, o.shipping.province, o.shipping.postcode, o.shipping.country]
-    .filter(Boolean)
-    .join(", ");
   return [
     `Order request ${o.ref} — ${SITE.brand}`,
     "",
     ...lines,
     "",
     o.subtotal != null ? `Subtotal: ${formatPrice(o.subtotal)} (shipping to be confirmed)` : "Prices to be confirmed",
-    "",
-    `Name: ${o.customer.name}`,
-    `Email: ${o.customer.email || "-"}`,
-    `WhatsApp / phone: ${o.customer.phone || "-"}`,
-    `Ship to: ${ship || "-"}`,
-    o.notes ? `\nNotes: ${o.notes}` : "",
-  ]
-    .join("\n")
-    .trim();
+  ].join("\n");
 }
 
 export function whatsappLink(text: string) {

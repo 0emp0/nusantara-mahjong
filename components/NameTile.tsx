@@ -53,22 +53,6 @@ export function NameTile({ name, sub, ink, size = 250 }: { name: string; sub: st
   );
 }
 
-/** Inputs + preview, used on the home page and the custom page. */
-export function NameTileStudio({ compact = false }: { compact?: boolean }) {
-  const [name, setName] = useState("Wijaya");
-  const [sub, setSub] = useState("Imlek 2027");
-  const [ink, setInk] = useState<InkId>("merah");
-  return (
-    <div className={`name-studio ${compact ? "is-compact" : ""}`}>
-      <NameTile name={name} sub={sub} ink={ink} />
-      <div className="name-form">
-        <p className="mini-title">Try a name tile</p>
-        <NameFields name={name} sub={sub} ink={ink} onName={setName} onSub={setSub} onInk={setInk} />
-      </div>
-    </div>
-  );
-}
-
 export function NameFields({
   name,
   sub,

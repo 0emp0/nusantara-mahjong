@@ -326,57 +326,6 @@
 .lb-prev { left: 0; }
 .lb-next { right: 0; }
 
-/* ---------- compare ---------- */
-.compare-fig { margin: 0; }
-.compare { position: relative; width: min(300px, 100%); margin: 0 auto; touch-action: pan-y; }
-.compare img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.compare-art { filter: drop-shadow(0 10px 14px rgba(92, 64, 24, 0.18)); }
-.compare-tile { clip-path: inset(0 0 0 var(--pos)); filter: drop-shadow(0 12px 14px rgba(92, 64, 24, 0.3)); }
-.compare-handle {
-  position: absolute;
-  top: -12px;
-  bottom: -12px;
-  left: var(--pos);
-  width: 2px;
-  margin-left: -1px;
-  background: var(--red);
-  pointer-events: none;
-}
-.compare-handle::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 36px;
-  height: 36px;
-  transform: translate(-50%, -50%) rotate(45deg);
-  background: var(--red);
-  border: 3px solid var(--ivory);
-  box-shadow: 0 6px 14px rgba(80, 20, 10, 0.3);
-}
-.compare-range {
-  position: absolute;
-  inset: -12px 0;
-  width: 100%;
-  height: calc(100% + 24px);
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-}
-.compare-range:focus-visible + .compare-handle::after { outline: 3px solid var(--gold-2); outline-offset: 2px; }
-.compare-fig figcaption {
-  display: flex;
-  justify-content: space-between;
-  max-width: 300px;
-  margin: 28px auto 0;
-  font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-.cap-r { color: var(--red); }
-
 /* ---------- name tile ---------- */
 .name-tile { position: relative; margin: 0 auto; }
 .name-tile img { width: 100%; height: 100%; filter: drop-shadow(0 14px 16px rgba(92, 64, 24, 0.3)); }
@@ -423,10 +372,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-.name-studio { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 28px; align-items: center; }
-.name-form { display: grid; gap: 14px; }
-.mini-title { font-family: var(--display); font-size: 1.4rem; margin-bottom: 4px; }
 
 .inks { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; border: 0; }
 .inks legend { width: 100%; margin-bottom: 8px; }
@@ -564,7 +509,6 @@
   .suit-tabs::-webkit-scrollbar { display: none; }
   .suit-tab { flex: none; scroll-snap-align: start; }
   .suit-tiles { gap: 16px 12px; }
-  .name-studio { grid-template-columns: 1fr; }
   .wall-tiles { --wall-h: 78px; gap: 7px; }
   .lightbox { padding: 64px 16px 76px; }
   .lb-body { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 22px; }

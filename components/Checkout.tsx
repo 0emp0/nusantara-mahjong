@@ -46,7 +46,7 @@ export function Checkout() {
     return (
       <div className="sent">
         <p className="eyebrow">Order request ready</p>
-        <h2>Terima kasih, {sent.order.customer.name.split(" ")[0]}.</h2>
+        <h2>Terima kasih.</h2>
         <p className="sent-ref">{sent.order.ref}</p>
         <p>
           {wa
@@ -100,109 +100,24 @@ export function Checkout() {
       </div>
     );
 
+  const send = async () => {
+    const order: OrderRequest = { ref: newOrderRef(), createdAt: new Date().toISOString(), lines, subtotal };
+    setSending(true);
+    await sendToWebhook({ type: "order", ...order });
+    const text = orderMessage(order);
+    try {
+      sessionStorage.setItem(LAST_ORDER, JSON.stringify({ order, text }));
+    } catch {}
+    setSent({ order, text });
+    clear();
+    setSending(false);
+    scrollTo({ top: 0 });
+    const go = whatsappLink(text) ?? mailtoLink(`Order request ${order.ref}`, text);
+    if (go) window.location.href = go;
+  };
+
   return (
     <div className="checkout">
-      <form
-        className="checkout-form"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          const f = new FormData(e.currentTarget);
-          const g = (k: string) => String(f.get(k) || "").trim();
-          const order: OrderRequest = {
-            ref: newOrderRef(),
-            createdAt: new Date().toISOString(),
-            customer: { name: g("name"), email: g("email"), phone: g("phone") },
-            shipping: { address: g("address"), city: g("city"), province: g("province"), postcode: g("postcode"), country: g("country") },
-            notes: g("notes"),
-            lines,
-            subtotal,
-          };
-          setSending(true);
-          await sendToWebhook({ type: "order", ...order });
-          const text = orderMessage(order);
-          try {
-            sessionStorage.setItem(LAST_ORDER, JSON.stringify({ order, text }));
-          } catch {}
-          setSent({ order, text });
-          clear();
-          setSending(false);
-          scrollTo({ top: 0 });
-          const go = whatsappLink(text) ?? mailtoLink(`Order request ${order.ref}`, text);
-          if (go) window.location.href = go;
-        }}
-      >
-        <fieldset>
-          <legend>Your details</legend>
-          <label className="field span-2">
-            <span>
-              Full name <em>*</em>
-            </span>
-            <input name="name" type="text" required minLength={2} autoComplete="name" />
-          </label>
-          <label className="field">
-            <span>
-              Email <em>*</em>
-            </span>
-            <input name="email" type="email" required autoComplete="email" />
-          </label>
-          <label className="field">
-            <span>WhatsApp / phone</span>
-            <input name="phone" type="tel" autoComplete="tel" placeholder="+62…" />
-          </label>
-        </fieldset>
-
-        <fieldset>
-          <legend>Where should it go?</legend>
-          <label className="field span-2">
-            <span>
-              Street address <em>*</em>
-            </span>
-            <input name="address" type="text" required autoComplete="street-address" />
-          </label>
-          <label className="field">
-            <span>
-              City <em>*</em>
-            </span>
-            <input name="city" type="text" required autoComplete="address-level2" />
-          </label>
-          <label className="field">
-            <span>Province / state</span>
-            <input name="province" type="text" autoComplete="address-level1" />
-          </label>
-          <label className="field">
-            <span>Postcode</span>
-            <input name="postcode" type="text" autoComplete="postal-code" />
-          </label>
-          <label className="field">
-            <span>
-              Country <em>*</em>
-            </span>
-            <input name="country" type="text" required defaultValue="Indonesia" autoComplete="country-name" />
-          </label>
-        </fieldset>
-
-        <fieldset>
-          <legend>Anything else?</legend>
-          <label className="field span-2">
-            <span>Notes</span>
-            <textarea name="notes" rows={4} placeholder="A date you need it by, gift wrapping, questions about custom tiles…" />
-          </label>
-        </fieldset>
-
-        <div className="how-pay">
-          <strong>What happens next</strong>
-          <ol>
-            <li>We get your order request{SITE.contact.whatsapp ? " on WhatsApp" : SITE.contact.email ? " by email" : ""}.</li>
-            <li>We reply with the final price, shipping cost and timing.</li>
-            <li>You confirm and pay. Nothing is charged before that.</li>
-          </ol>
-        </div>
-
-        <button className="btn btn-block" type="submit" disabled={sending}>
-          {sending ? "Preparing…" : SITE.contact.whatsapp ? "Continue to WhatsApp" : "Send order request"}
-        </button>
-      </form>
-
       <aside className="summary">
         <h2>Your order</h2>
         <ul className="summary-lines">
@@ -231,6 +146,9 @@ export function Checkout() {
           <span>Subtotal</span>
           <span>{subtotal != null ? formatPrice(subtotal) : "Confirmed on reply"}</span>
         </div>
+        <button className="btn btn-block" type="button" onClick={send} disabled={sending}>
+          {sending ? "Preparing…" : SITE.contact.whatsapp ? "Continue to WhatsApp" : "Send order request"}
+        </button>
         <Link className="drawer-link" href="/cart">
           Edit order
         </Link>

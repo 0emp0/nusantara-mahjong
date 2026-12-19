@@ -28,19 +28,6 @@ export function cartTotals(lines: CartLine[]) {
 export type OrderRequest = {
   ref: string;
   createdAt: string;
-  customer: {
-    name: string;
-    email: string;
-    phone: string;
-  };
-  shipping: {
-    address: string;
-    city: string;
-    province: string;
-    postcode: string;
-    country: string;
-  };
-  notes: string;
   lines: CartLine[];
   subtotal: number | null;
 };
