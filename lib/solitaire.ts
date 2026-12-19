@@ -8,27 +8,37 @@
  * Deals are built backwards so every deal can be cleared: pairs of free tiles
  * are removed at random from the full layout, and each removed pair is then
  * given a matching pair of faces. Playing those removals forwards clears it.
+ *
+ * If every match key is on exactly two tiles, any order clears it too, so a
+ * player can never get stuck. Each match lifts one of the planned pairs, and
+ * taking tiles away only ever frees others, so the planned pairs still left
+ * stay liftable in their planned order.
  */
 
 export type Slot = { x: number; y: number; z: number };
 export type Face = { file: string; key: string };
 
-/** Square terraces with their corners stepped in, rising to a single stupa. 46 tiles. */
+/**
+ * Terraces rising to a single stupa, 46 tiles. The base has its corners
+ * stepped in. The terrace above sits half a tile across, so each of its tiles
+ * spans two below, and the stupa spans the two tiles of the round terrace.
+ */
 export const TEMPLE: Slot[] = (() => {
   const slots: Slot[] = [];
-  const terrace = (z: number, c0: number, c1: number, r0: number, r1: number, stepCorners: boolean) => {
+  /** `dx` 1 shifts the terrace half a tile right */
+  const terrace = (z: number, c0: number, c1: number, r0: number, r1: number, stepCorners: boolean, dx = 0) => {
     for (let r = r0; r <= r1; r++) {
       for (let c = c0; c <= c1; c++) {
         const corner = (r === r0 || r === r1) && (c === c0 || c === c1);
         if (stepCorners && corner) continue;
-        slots.push({ x: c * 2, y: r * 2, z });
+        slots.push({ x: c * 2 + dx, y: r * 2, z });
       }
     }
   };
   terrace(0, 0, 6, 0, 4, true); // 31: the base
-  terrace(1, 1, 5, 1, 3, true); // 11
-  terrace(2, 2, 4, 2, 2, false); // 3: the round terraces
-  terrace(3, 3, 3, 2, 2, false); // 1: the stupa
+  terrace(1, 1, 4, 1, 3, false, 1); // 12
+  terrace(2, 2, 3, 2, 2, false, 1); // 2: the round terrace
+  terrace(3, 3, 3, 2, 2, false); // 1: the stupa, across the two below
   return slots;
 })();
 

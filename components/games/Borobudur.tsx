@@ -12,8 +12,9 @@ import { bringIntoView, fmtTime, gameUrl, reduceMotion, shareScore, shuffled, So
 /*
  * Borobudur: tile solitaire on a stepped temple of 46 tiles. Lift off two free
  * matching tiles at a time until the temple is clear. Any flower matches any
- * flower and any fruit any fruit. Deals can always be cleared (lib/solitaire),
- * and Shuffle rescues a board with no pairs left.
+ * flower and any fruit any fruit. Every design is on exactly two tiles, so the
+ * temple clears whichever pairs are lifted first (lib/solitaire). Shuffle just
+ * mixes up the faces for a fresh look.
  */
 
 const COMBO_MS = 4000;
@@ -21,25 +22,27 @@ const HINT_MS = 1900;
 
 const REGULAR = ALL_TILES.filter((t) => ["angklung", "aksara", "landmarks", "komodo", "angin"].includes(t.suitId));
 
-/** 23 pairs: two of flowers, two of fruit, then ten designs (nine of them twice over). */
+/**
+ * 23 pairs, each match key on exactly two tiles so the temple can't dead-end:
+ * two different flowers, two different fruits, then 21 designs.
+ */
 function templeFaces(): Face[] {
   const pairs: [Face, Face][] = [];
-  const fl = shuffled(SUIT_BY_ID.bunga.tiles).slice(0, 4).map((t) => ({ file: t.file, key: "bunga" }));
+  const fl = shuffled(SUIT_BY_ID.bunga.tiles).map((t) => ({ file: t.file, key: "bunga" }));
   const fr = shuffled(SUIT_BY_ID.buah.tiles).map((t) => ({ file: t.file, key: "buah" }));
-  pairs.push([fl[0], fl[1]], [fl[2], fl[3]], [fr[0], fr[1]], [fr[2], fr[3]]);
+  pairs.push([fl[0], fl[1]], [fr[0], fr[1]]);
   const perSuit: Record<string, number> = {};
   const kinds: string[] = [];
   for (const t of shuffled(REGULAR)) {
-    if ((perSuit[t.suitId] ?? 0) >= 3) continue;
+    if ((perSuit[t.suitId] ?? 0) >= 5) continue;
     perSuit[t.suitId] = (perSuit[t.suitId] ?? 0) + 1;
     kinds.push(t.file);
-    if (kinds.length === 10) break;
+    if (kinds.length === 21) break;
   }
-  kinds.forEach((file, k) => {
+  for (const file of kinds) {
     const f = { file, key: file };
     pairs.push([f, f]);
-    if (k < 9) pairs.push([f, f]);
-  });
+  }
   const placed = arrange(
     TEMPLE.map((_, i) => i),
     pairs
@@ -287,7 +290,7 @@ export function Borobudur() {
               <li>
                 Any <b>flower</b> matches any flower, any <b>fruit</b> any fruit
               </li>
-              <li>Stuck? Shuffle what’s left, as often as you like</li>
+              <li>Every temple can be cleared, whichever pairs you take first</li>
             </ul>
             {saved.wins > 0 && (
               <p className="g-best g-best-solo">
